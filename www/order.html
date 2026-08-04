@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <!--<meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">//-->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">        
+			<!--<? include "topmenu.html"; ?>//-->
+			<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                  
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->              
+            <div class="container-fluid pt-4 px-4">
+                
+                <div class="row g-4">
+				<!-- 내용시작 -->
+                   <div class="col-sm-12 col-xl-6">
+                        <caption>&nbsp;&nbsp;&nbsp;<font color="red">*</font> 표시는 <strong>필수입력</strong> 사항입니다.</caption>
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">방법선택</h6>                            
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="otype" id="type01" value="01" checked>
+                                <label class="form-check-label" for="type01">본부의뢰</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="otype" id="type02" value="02">
+                                <label class="form-check-label" for="type02">회원지정</label>
+                            </div>                            
+                        </div>
+                    </div>
+					<div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">상품정보</h6>
+                            <form>
+                                <div class="row mb-3">
+                                    <label for="product_type" class="col-sm-2 col-form-label">상품명&nbsp;<font color='red'>*</font></label>
+                                    <div class="col-sm-10">
+										<select class="form-select mb-3" aria-label="Default select example" id="product_type" required>
+											<option value=''>간편입력</option>                                            
+                                            <option value="WRE">근조화환-근조3단</option>
+                                            <option value="WRE" wt='근조오브제'>근조화환-근조오브제</option>
+                                            <option value="WRE" wt='[특]근조3단화환'>근조화환-[특]근조3단</option>
+                                            <option value="WRE" wt='영정바구니'>근조화환-영정바구니</option>                                            
+                                            <option value="WRE">근조</option>                                            
+                                            <option value="CWE" wt='축하3단화환'>축하화환-축하3단</option>
+                                            <option value="CWE" wt='[특]축하3단화환'>축하화환-[특]축하3단</option>                                            
+                                            <option value="CWE">축하</option>
+                                            <option value="DOR">동양란</option>
+                                            <option value="SOR">서양란</option>
+                                            <option value="FPL">관엽식물</option>
+                                            <option value="BAS">꽃바구니</option>
+                                            <!--<option value="BOX">꽃상자</option>//-->
+                                            <option value="BOU">꽃다발</option>
+                                            <!--<option value="B100">100송이</option>//-->
+                                            <option value="DWA">분재</option>
+                                            <option value="OTH">기타</option>
+										</select>
+                                        <input type="text" class="form-control" id="product" placeholder="상품명" required>
+                                    </div>								
+                                </div>
+								<div class="col-sm-10">
+									<button type="button" class="btn btn-info" id="btnProducts">상품선택</button>
+                                    <!----상품선택 버튼 누를 때 보여지는 레이어----------------------------------------------------------------->                                    
+                                    <div id="div_products" style="display:none;">
+                                        <div class="col-sm-12 col-xl-6">
+                                            <div class="bg-light rounded h-100">
+                                                <h6 class="mb-4" style="padding-top:0px;"></h6>
+                                                <select id='gubun'>
+                                                    <option value="WRE">근조</option>
+                                                    <option value="CWE">축하</option>
+                                                    <option value="DOR">동양란</option>
+                                                    <option value="SOR">서양란</option>
+                                                    <option value="FPL">관엽</option>
+                                                    <option value="BAS">꽃바구니</option>
+                                                    <option value="BOU">꽃다발</option>                                                    
+                                                    <option value="DWA">분재</option>
+                                                    <option value="OTH">기타</option>                                                    
+                                                </select>
+                                                <input type=text id='search_it_name' style='width:80px;' placeholder="상품명">
+			                                    <button type="button" id="btnSearch_it_name">상품명검색</button>                                                
+                                                <table class="table table-bordered">                                       
+                                                  <tbody id="tbl_pList">                                                     
+                                                  </tbody>                                           
+                                                </table>                                    
+                                            </div>
+                                        </div> 
+                                    </div>
+                                    <!----------------------------------------------------------------------------------------------------------->
+								</div>
+                            </form>
+							<hr>
+							<form>
+                                <div class="row mb-3">
+                                    <label for="m1" class="col-sm-2 col-form-label">송금가&nbsp;<font color='red'>*</font></label>
+                                    <div class="col-sm-10">
+										<select class="form-select mb-3" aria-label="Default select example" id="m1">
+											<option value='0'>간편입력</option>
+                                            <!--<option value='40000'>F4</option>//-->
+                                            <option value='48000'>F4.8</option>
+                                            <option value='50000'>F5</option>
+                                            <option value='56000'>F5.6</option>
+                                            <option value='60000'>F6</option>
+                                            <option value='64000'>F6.4</option>
+                                            <option value='70000'>F7</option>
+                                            <option value='72000'>F7.2</option>
+                                            <option value='80000'>F8</option>
+                                            <option value='90000'>F9</option>
+                                            <option value='120000'>F12</option>
+                                            <option value='144000'>F14.4</option>
+                                            <option value='160000'>F16.0</option>										
+										</select>
+                                        <input type="number" class="form-control" id="send_money" style="text-align:right" placeholder="원" required>
+                                    </div>								
+                                </div>
+                            </form>
+							<hr>
+							<form>
+                                <div class="row mb-3">
+                                    <label for="m2" class="col-sm-2 col-form-label">옵션가</label>
+                                    <div class="col-sm-10">										
+                                        <select class="form-select mb-3" aria-label="Default select example" id="m2">
+											<option value='0'>간편입력</option>
+                                            <option value='5000'>F0.5</option>
+                                            <option value='10000'>F1.0</option>
+                                            <option value='15000'>F1.5</option>
+                                            <option value='20000'>F2.0</option>
+                                            <option value='25000'>F2.5</option>
+                                            <option value='30000'>F3.0</option>
+                                            <option value='50000'>F5.0</option>
+                                            <option value='70000'>F7.0</option>
+                                            <option value='100000'>F10.0</option>
+										</select>
+                                        <input type="text" class="form-control" id="option_product" placeholder="옵션명">
+                                        <input type="number" class="form-control" id="option_money" style="text-align:right" placeholder="원">
+                                    </div>								
+                                </div>
+                            </form>
+							<hr>
+							<form>
+                                <div class="row mb-3">
+                                    <label for="sumT" class="col-sm-2 col-form-label">결제금액(상품+옵션)</label>                                    
+                                    <div class="col-sm-10">총송금가
+										<input type="text" class="form-control" id="sumT" style="text-align:right; color:red;" placeholder="원" readonly>
+                                    </div>
+									<div class="col-sm-10">소비자가
+										<input type="number" class="form-control" id="sobiza" style="text-align:right; color:red;" placeholder="원">
+                                    </div>		
+                                </div>
+                            </form>
+							<div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="1" id="shopcall" checked>
+                                <label class="form-check-label" for="shopcall">배달화원정보전송</label>
+                            </div>
+                        </div>
+                    </div>
+					<!--배송정보 시작-->					
+					<div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">배송정보</h6>
+							<!-- <label for="inputEmail3" class="col-sm-2 col-form-label">배달일시</label> -->
+							<div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="bedal_date" id="now" value="now" checked>
+                                <label class="form-check-label" for="now">즉시배송(<span id="strNow"></span>)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="bedal_date" id="dday" value="dday">
+                                <label class="form-check-label" for="dday">지정일배송</label>
+                            </div>                                                        
+                            <!----배달일,시간 선택 레이어------------------------------------------------------------------------------------------------------>
+                            <div id="div_bedalTime" style="display:none;">
+                                <input type='text' name='bedal_info' id='bedal_info' class="startDate" size='10' onchange='set_Yoil(this.value);' readonly>&nbsp;&nbsp;&nbsp;
+                                <input type='text' id='bedal_yoil' size=5 readonly><br>
+                                <input type='hidden' name='bedal_moaf'>                                
+                                <select id='bedal_hour'>
+                                  <option value=''>시간</option>
+                                  <option value='00'>오전12시</option>
+                                  <option value='01'>오전1시</option>
+                                  <option value='02'>오전2시</option>                                
+                                  <option value='03'>오전3시</option>
+                                  <option value='04'>오전4시</option>
+                                  <option value='05'>오전5시</option>
+                                  <option value='06'>오전6시</option>
+                                  <option value='07'>오전7시</option>
+                                  <option value='08'>오전8시</option>
+                                  <option value='09'>오전9시</option>
+                                  <option value='10'>오전10시</option>
+                                  <option value='11'>오전11시</option>
+                                  <option value='12'>오후12시</option>
+                                  <option value='13'>오후1시</option>
+                                  <option value='14'>오후2시</option>
+                                  <option value='15'>오후3시</option>
+                                  <option value='16'>오후4시</option>
+                                  <option value='17'>오후5시</option>
+                                  <option value='18'>오후6시</option>
+                                  <option value='19'>오후7시</option>
+                                  <option value='20'>오후8시</option>
+                                  <option value='21'>오후9시</option>
+                                  <option value='22'>오후10시</option>
+                                  <option value='23'>오후11시</option>                                  
+                                </select>&nbsp;&nbsp;&nbsp;                                
+                                <select id='bedal_minute'>
+                                  <option value=''>분</option>                                      
+                                  <option value='00'>00분</option> 
+                                  <option value='10'>10분</option>
+                                  <option value='20'>20분</option>
+                                  <option value='30'>30분</option>
+                                  <option value='40'>40분</option> 
+                                  <option value='50'>50분</option>                                                                                                  
+                                </select>                                
+                                <hr>                               
+                                (행사시간:
+                                <select id='atime1'>
+                                   <option value=''>시간</option>                                   
+                                   <option value='00'>오전12시</option>
+                                   <option value='01'>오전1시</option>
+                                   <option value='02'>오전2시</option>                                
+                                   <option value='03'>오전3시</option>
+                                   <option value='04'>오전4시</option>
+                                   <option value='05'>오전5시</option>
+                                   <option value='06'>오전6시</option>
+                                   <option value='07'>오전7시</option>
+                                   <option value='08'>오전8시</option>
+                                   <option value='09'>오전9시</option>
+                                   <option value='10'>오전10시</option>
+                                   <option value='11'>오전11시</option>
+                                   <option value='12'>오후12시</option>
+                                   <option value='13'>오후1시</option>
+                                   <option value='14'>오후2시</option>
+                                   <option value='15'>오후3시</option>
+                                   <option value='16'>오후4시</option>
+                                   <option value='17'>오후5시</option>
+                                   <option value='18'>오후6시</option>
+                                   <option value='19'>오후7시</option>
+                                   <option value='20'>오후8시</option>
+                                   <option value='21'>오후9시</option>
+                                   <option value='22'>오후10시</option>
+                                   <option value='23'>오후11시</option>                                
+                                </select>&nbsp;&nbsp;&nbsp;                                
+                                <select id='atime2'>
+                                    <option value=''>분</option>
+                                    <option value='00'>00분</option> 
+                                    <option value='10'>10분</option>
+                                    <option value='20'>20분</option>
+                                    <option value='30'>30분</option>
+                                    <option value='40'>40분</option> 
+                                    <option value='50'>50분</option>
+                                    ?>
+                                </select>)                                                             
+                            </div>                                                        
+                            <!---------------------------------------------------------------------------------------------------------------------------->
+							<hr>
+                            <form>
+                                <div class="row mb-3">
+                                    <label for="sido" class="col-sm-2 col-form-label">배달지역&nbsp;<font color='red'>*</font></label>
+                                    <div class="col-sm-10">
+										<select class="form-select mb-3" aria-label="Default select example" id="bedal_a1" onChange="auto_area(this.value);autoAddress(this.value);" required>
+											<option value='' selected>시(도)</option>
+											<option value="강원도">강원도</option>
+                                            <option value="경기도">경기도</option>
+                                            <option value="경상남도">경상남도</option>
+                                            <option value="경상북도">경상북도</option>
+                                            <option value="광주광역시">광주광역시</option>
+                                            <option value="대구광역시">대구광역시</option>
+                                            <option value="대전광역시">대전광역시</option>
+                                            <option value="부산광역시">부산광역시</option>
+                                            <option value="서울특별시">서울특별시</option>
+                                            <option value="세종특별자치시">세종특별자치시</option>                                            
+											<option value="울산광역시">울산광역시</option>
+                                            <option value="인천광역시">인천광역시</option>
+                                            <option value="전라남도">전라남도</option>
+                                            <option value="전라북도">전라북도</option>
+                                            <option value="제주도">제주도</option>
+                                            <option value="충청남도">충청남도</option>
+                                            <option value="충청북도">충청북도</option>                                            
+										</select>
+										<select class="form-select mb-3" aria-label="Default select example" id="bedal_a2" onChange="autoAddress2(this.value);" required>
+											<option value='' selected>구(군)</option>                                            											
+										</select>                                        
+                                        <!----시(도)->구(군) 선택시 나타나는 레이어--------------------------------------------------------->
+                                        <div class="col-sm-12 col-xl-6">				
+                                           <div class="bg-light rounded h-100" id="div_bedalArea" style="display:none;">                                  
+                                             <table class="table table-hover" >                        
+                                              <tbody id="list_shop">
+                                               <tr>
+                                                <th scope="row">선택</th>
+                                                <th colspan="2">화원명</th>
+                                                <th>지역</th>
+                                               </tr>                                               
+                                               </tbody>
+                                              </table>
+                                            </div>
+                                        </div>                                        
+                                        <!-------------------------------------------------------------------------------------------------->
+										<label for="bedal" class="col-sm-2 col-form-label">배달화원</label>
+                                        <input type="text" class="form-control" id="bedal_shop" style="font-weight:bold;" value="이지플라워(본부)">
+                                        <input type="hidden" id="bedal_id" style="font-weight:bold;">
+                                    </div>								
+                                </div>                                
+								<div class="col-sm-10">
+								    <label for="readdress" class="col-sm-2 col-form-label">배달주소&nbsp;<font color='red'>*</font></label>
+                                      <input type="text" class="form-control" id="readdress1" placeholder="주소입력" required>
+									  <input type="text" class="form-control" id="readdress2" placeholder="상세주소" required>
+								</div>
+                                <!--
+								<div class="col-sm-10" style="padding-top:15px;">
+									<button type="submit" class="btn btn-primary" id="btnAddress" onclick='show_div_Address();'>검색</button>                                    
+                                    <div id="div_Address" style="display:none;"></div>                                    
+								</div>
+                                //-->
+                            </form>
+							<hr>
+							<div class="col-sm-10">
+								    <label for="re_name" class="col-sm-2 col-form-label">받는고객</label>
+                                    <input type="text" class="form-control" id="re_name" placeholder="이름">
+								    <input type="text" class="form-control" id="rephone1" placeholder="연락처">
+									<input type="text" class="form-control" id="rephone2" placeholder="핸드폰">
+							</div> 
+                            <!--                  
+							<div class="col-sm-10" id="div_j1" style="display:block;">
+								    <label for="jumun_name" class="col-sm-2 col-form-label">주문고객</label>
+                                    <input type="text" class="form-control" id="jumun_name" placeholder="이름">
+								    <input type="text" class="form-control" id="jumun_phone" placeholder="연락처">
+							</div>
+                            //-->
+                            <div class="col-sm-10" id="div_j2" style="display:none;">
+								    <label for="bankowner" class="col-sm-2 col-form-label">입금자정보</label>
+                                    <input type="text" class="form-control" id="bankowner" placeholder="이름">
+								    <span>입금은행:농협 351-1302-9909-63 (예금주 : 이지플랫폼(주))</span>
+							</div>                            
+                        </div>
+                    </div>
+					<!--배송정보 끝-->
+					<!--리본및기타 시작-->					
+					<div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">리본 및 기타</h6>
+							<div class="col-sm-10">
+						       <label for="m3" class="col-sm-2 col-form-label">리본메세지&nbsp;<font color='red'>*</font></label>  
+								<select class="form-select mb-3" aria-label="Default select example" id="m3">
+									<option value=''>간편입력</option>
+                                    <option value='근조'>(한글)근조</option>
+                                    <option value='謹弔'>근조</option>
+                                    <option value='祝發展'>축발전</option>
+                                    <option value='祝開業'>축개업</option>
+                                    <option value='祝結婚'>축결혼</option>
+                                    <option value='祝華婚'>축화혼</option>
+                                    <option value='祝昇進'>축승진</option>
+                                    <option value='祝就任'>축취임</option>
+                                    <option value='祝榮轉'>축영전</option>
+                                    <option value='祝生日'>축생일</option>
+                                    <option value='祝結婚記念日'>축결혼기념일</option>
+                                    <option value='祝開館'>축개관</option>
+                                    <option value='祝任命'>축임명</option>
+                                    <option value='삼가 故人의 冥福을 빕니다'>삼가 故人..</option>
+                                    <option value='삼가 고인의 명복을 빕니다'>(한글)삼가 고인..</option>
+                                    <option value='생신을 축하드립니다'>(한글)생신을 축하..</option>
+                                    <option value='승진을 축하드립니다'>(한글)승진을 축하..</option>
+                                    <option value='영전을 축하드립니다'>(한글)영전을 축하..</option>
+                                    <option value='무궁한 발전을 기원합니다'>(한글)무궁한 발전..</option>
+                                    <option value='빠른 쾌유를 빕니다'>(한글)빠른 쾌유를..</option>
+								</select>								
+								<input type="text" class="form-control" id="ribbon1" required>
+                            </div>                            
+							<div class="col-sm-10" style="padding-top:15px;">
+                                <button type="button" class="btn btn-dark" id="btnWriteR1" data-toggle="tooltip" title="자주쓰는 메시지 추가">+</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button type="button" class="btn btn-info" id="btnRibbon1">즐겨쓰는메시지</button><p></p>
+								<button type="button" class="btn btn-info" id="btnRibbon">자주쓰는메시지</button>
+							</div>
+                            <!---즐겨찾는메시지를 누르면 나타나는 레이어------------------------------------------------------------->	
+                            <div id="div_ribbon1List" style="display:none;">                               
+                               <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100" style="padding-top:10px;">
+                                  <table class="table table-hover">
+                                   <tbody id="r_item">                                   
+                                   </tbody>
+                                  </table>
+                                </div>
+                               </div>
+                            </div>                             
+                            <!--------------------------------------------------------------------------------------------------------->
+                            <!---즐겨찾는메시지를 누르면 나타나는 레이어------------------------------------------------------------->	                              
+                            <div id="div_ribbon1" style="display:none;" class="col-sm-12 col-xl-6">
+                               <div class="bg-light rounded h-100">
+                                 <h6 class="mb-4" style="padding-top:15px;">리본문구</h6>                                 
+                                 <table class="table table-bordered">
+                                   <thead>
+                                    <tr>
+                                     <td scope="col" width="33.3%" style="background:#666; color:#fff;" id="r1">결혼 약혼</td>
+                                     <td scope="col" width="33.3%" id="r2">생일 회갑</td>
+                                     <td scope="col" width="33.3%" id="r3">개업/이전/창립</td>                                        
+                                    </tr>
+                                   </thead>
+                                   <tbody>
+                                    <tr>
+                                     <td scope="col" width="33.3%" id="r4">우승/당선</td>
+                                     <td scope="col" width="33.3%" id="r5">이사/입주</td>
+                                     <td scope="col" width="33.3%" id="r6">건축/기공식</td>                                        
+                                    </tr>
+                                    <tr>
+                                     <td scope="col" width="33.3%" id="r7">전시회/연주회</td>
+                                     <td scope="col" width="33.3%" id="r8">교회</td>
+                                     <td scope="col" width="33.3%" id="r9">위문/완쾌</td>                                        
+                                    </tr>
+                                    <tr>
+                                     <td scope="col" width="33.3%" id="r10">결혼기념일</td>
+                                     <td scope="col" width="33.3%" id="r11">출산</td>
+                                     <td scope="col" width="33.3%" id="r12">사망/추모</td>                                        
+                                    </tr>
+                                    <tr>
+                                     <td scope="col" width="33.3%" id="r13">취임/전임/승진</td>
+                                     <td scope="col" width="33.3%" id="r14">입학/졸업</td>
+                                     <td scope="col" width="33.3%" id="r15">군인</td>                                        
+                                    </tr>
+                                    <tr>
+                                     <td scope="col" width="33.3%" id="r16">연말연시인사말</td>
+                                     <td scope="col" width="33.3%" id="r17">출간/당선</td>
+                                     <td scope="col" width="33.3%">&nbsp;</td>                                        
+                                    </tr>
+                                   </tbody>
+                                 </table>
+                                 <table class="table table-bordered" style="background:#ccc;">                                                             
+                                   <tbody id="r1_item">
+                                    <tr>
+                                     <td scope="col" width="50%" onclick="set_ribbon1('祝結婚');">祝結婚 (축결혼)</td>
+                                     <td scope="col" width="50%" onclick="set_ribbon1('祝華婚');">祝華婚 (축화혼)</td>                                        
+                                    </tr>
+                                    <tr>
+                                     <td scope="col" width="50%" onclick="set_ribbon1('祝約婚');">祝約婚 (축약혼)</td>
+                                     <td scope="col" width="50%" onclick="set_ribbon1('祝成婚');">祝成婚 (축성혼)</td>                                     
+                                    </tr>
+                                   </tbody>
+                                 </table>
+                               </div>
+                            </div>
+                            <!--------------------------------------------------------------------------------------------------------->						
+							<hr>
+							<div class="col-sm-10">
+						       <label for="ribbon2" class="col-sm-2 col-form-label">보내시는 분&nbsp;<font color='red'>*</font></label>  								
+							   <input type="text" class="form-control" id="ribbon2" required>
+                            </div>
+							<div class="col-sm-10" style="padding-top:15px;">
+                                    <button type="button" class="btn btn-dark" id="btnWriteR2" data-toggle="tooltip" title="자주쓰는 업체명 추가">+</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+									<button type="button" class="btn btn-info" id="btnRibbon2">즐겨쓰는업체명</button>
+							</div>
+                            <!---즐겨쓰는업체명를 누르면 나타나는 레이어------------------------------------------------------------->	
+                            <div id="div_ribbon2" style="display:none;">
+                               <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100">
+                                    <h6 class="mb-4" style="padding-top:15px;">자주쓰는 업체명</h6>                                    
+                                    <div class="mb-3">
+                                        <label for="search_ribbon2" class="form-label">업체명 이름</label>
+                                        <input type="text" class="form-control" id="search_ribbon2" aria-describedby="searchHelp">
+                                        <div id="searchHelp" class="form-text">업체명을 입력후 검색해 보세요.</div>
+                                    </div>                                                 
+                                    <button type="button" class="btn btn-secondary" id="btnSearchR2">검색하기</button>                                                                        
+                                </div>
+                               </div>
+                               <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100" style="padding-top:10px;">
+                                  <table class="table table-hover">
+                                   <tbody id="r2_item">                                   
+                                   </tbody>
+                                  </table>
+                                </div>
+                               </div>
+                            </div>                             
+                            <!--------------------------------------------------------------------------------------------------------->
+							  <hr>
+							  <div class="col-sm-10">
+						        <label for="card" class="col-sm-2 col-form-label">카드메세지</label>  								
+								<input type="text" class="form-control" id="card" >
+                              </div>
+							  <div class="col-sm-10" style="padding-top:15px;">
+									<button type="button" class="btn btn-info" id="btnCard">자주쓰는메시지</button>
+							  </div>                              
+                              <!---자주쓰는메시지를 누르면 나타나는 레이어------------------------------------------------------------->	
+                              <div id="div_card" style="display:none;">
+                               <div class="col-sm-12 col-xl-6">
+                                <div class="bg-light rounded h-100">
+                                    <h6 class="mb-4" style="padding-top:15px;">카드문구</h6>
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <td scope="col" width="33.3%" style="background:#666; color:#fff;" id="c1">결혼 축하</td>
+                                                <td scope="col" width="33.3%" id="c2">결혼기념일</td>
+                                                <td scope="col" width="33.3%" id="c3">생일/사랑/축하</td>                                        
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td scope="col" width="33.3%" id="c4">크리스마스 축하</td>
+                                                <td scope="col" width="33.3%" id="c5">사랑</td>
+                                                <td scope="col" width="33.3%" id="c6">성년의날</td>                                        
+                                            </tr>
+                                            <tr>
+                                                <td scope="col" width="33.3%" id="c7">출산축하</td>
+                                                <td scope="col" width="33.3%" id="c8">돌/백일</td>
+                                                <td scope="col" width="33.3%" id="c9">입학/졸업</td>                                        
+                                            </tr>
+                                            <tr>
+                                                <td scope="col" width="33.3%" id="c10">스승의날/어버이날</td>
+                                                <td scope="col" width="33.3%" id="c11">승진/영전</td>
+                                                <td scope="col" width="33.3%" id="c12">선거/당선</td>                                        
+                                            </tr>
+                                            <tr>
+                                                <td scope="col" width="33.3%" id="c13">전시회 축하</td>
+                                                <td scope="col" width="33.3%" id="c14">개업/창립</td>
+                                                <td scope="col" width="33.3%" id="c15">취임/퇴임</td>                                        
+                                            </tr>
+                                            <tr>
+                                                <td scope="col" width="33.3%" id="c16">이사 축하</td>
+                                                <td scope="col" width="33.3%" id="c17">조문 애도</td>
+                                                <td scope="col" width="33.3%" id="c18">문병 위로</td>                                        
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table table-bordered" style="background:#ccc;">
+                                        <tbody id="card_item"> 
+                                           <tr>
+                                             <td scope='col' onclick="set_card('결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.')">결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.</td>
+                                           </tr>
+                                           <tr>
+                                             <td scope='col' onclick="set_card('결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.')">결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.
+                                             </td>
+                                           </tr>  
+                                           <tr>
+                                            <td scope='col' onclick="set_card('두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.')">두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                             <td scope='col' onclick="set_card('두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.')">두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('세상에서 가장 아름답고 행복한 부부 되세요.')">세상에서 가장 아름답고 행복한 부부 되세요.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('엄마, 아빠 결혼 기념일을 진심으로 축하합니다. 더욱 더 행복하세요.')">엄마, 아빠 결혼 기념일을 진심으로 축하합니다. 더욱 더 행복하세요.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.')">결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.')">결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.')">두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('두 사람의 소중한 결합을 기뻐하며 서로 이해하고 사랑하는 부부 되시기 바랍니다.')">두 사람의 소중한 결합을 기뻐하며 서로 이해하고 사랑하는 부부 되시기 바랍니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('가내에 경사맞으심을 축하하며 화목한 가정 이루시길 기원합니다.')">가내에 경사맞으심을 축하하며 화목한 가정 이루시길 기원합니다.
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('새 식구 맞으심을 축하하며 화목한 가정 이루시길 기원합니다.')">새 식구 맞으심을 축하하며 화목한 가정 이루시길 기원합니다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('아드님(따님)의 결혼을 축하하며 앞날의 행복을 기원합니다.')">아드님(따님)의 결혼을 축하하며 앞날의 행복을 기원합니다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다')">두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('뜻깊은 금혼식을 진심으로 축하하오며 두분의 깊은 사랑에 경의를 표합니다.')">뜻깊은 금혼식을 진심으로 축하하오며 두분의 깊은 사랑에 경의를 표합니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('뜻깊은 회혼례를 진심으로 축하하오며 두 분께 축배를 올립니다.')">뜻깊은 회혼례를 진심으로 축하하오며 두 분께 축배를 올립니다.    </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼 기념일을 축하한다. 앞으로도 더 아끼고 사랑하는 부부가 되어라.')">결혼 기념일을 축하한다. 앞으로도 더 아끼고 사랑하는 부부가 되어라.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('세상에서 가장 아름답고 행복한 부부 되세요.')">세상에서 가장 아름답고 행복한 부부 되세요.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('기쁜 자리 함께 못하여 죄송합니다. 두 분 앞날에 밝은 웃음만 가득하기를 빕니다.')">기쁜 자리 함께 못하여 죄송합니다. 두 분 앞날에 밝은 웃음만 가득하기를 빕니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col'  onclick="set_card('결혼을 축하하며 행복하기 바란다.')">결혼을 축하하며 행복하기 바란다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼을 축하하며 복된 새 가정 이루기 바란다.')">결혼을 축하하며 복된 새 가정 이루기 바란다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼을 축하하며 모든 이의 축복 속에 행복하게 살기 바란다.')">결혼을 축하하며 모든 이의 축복 속에 행복하게 살기 바란다.</td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼을 축하하며 서로 존중하고 더 많이 사랑하는 부부가 되기 바란다.')">결혼을 축하하며 서로 존중하고 더 많이 사랑하는 부부가 되기 바란다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼 기념일을 축하하며 두 분의 앞날에 사랑과 행복이 가득하시기를 기원합니다.')">결혼 기념일을 축하하며 두 분의 앞날에 사랑과 행복이 가득하시기를 기원합니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('결혼 기념일을 진심으로 축하하며 더욱 행복한 가정 이루시기를 기원합니다.')">결혼 기념일을 진심으로 축하하며 더욱 행복한 가정 이루시기를 기원합니다.                                                
+                                            </td>
+                                           </tr>
+                                           <tr>
+                                            <td scope='col' onclick="set_card('앞으로도 서로를 더 아끼고 사랑하는 부부 되길 바랍니다.')">앞으로도 서로를 더 아끼고 사랑하는 부부 되길 바랍니다.</td>
+                                           </tr>                                             
+                                        </tbody>                                    
+                                    </table>
+                                </div>
+                               </div>
+                              </div>
+                              <!--------------------------------------------------------------------------------------------------------->
+							  <hr>
+							  <div class="col-sm-10">
+						       <label for="ask" class="col-sm-2 col-form-label">배달화원 요청사항</label>  								
+								 <textarea class="form-control" id="ask" style="height: 100px;"></textarea>                              
+                              </div>
+							   <hr>
+							  <div class="col-sm-10">
+						       <label for="bigo" class="col-sm-2 col-form-label">본부 참고사항</label>  								
+								 <textarea class="form-control" id="bigo" style="height: 100px;"></textarea>                              
+                              </div>
+							  <hr>
+							  <div class="col-sm-10">
+								    <label for="jname" class="col-sm-2 col-form-label">배송완료 문자발송</label>
+                                    <input type="text" class="form-control" id="jname" placeholder="SMS 번호입력">
+								    <!--<input type="number" class="form-control" id="happycall" placeholder="해피콜 번호입력">//-->
+							  </div>
+							  <hr>
+                                <!--
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="checkbox" id="isribbon" value="1">
+									<label class="form-check-label" for="isribbon">리본(카드)글씨없음</label>
+								</div>
+                                //-->
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="checkbox" id="pphoto" value="1"  checked>
+									<label class="form-check-label" for="pphoto" style="color:red;">디카촬영</label>
+								</div>
+                                <!--
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="checkbox" id="insuz" value="1">
+									<label class="form-check-label" for="insuz" style="color:red;">인수증</label>
+								</div>                            
+                                //-->                                
+                        </div>
+                    </div>
+					<!--리본및기타 끝-->
+					        <div class="m-n2" style="padding-top:20px;">
+                                <button class="btn btn-primary w-100 m-2" type="button" id="btnBaljoo">발주하기</button>                               
+                            </div>
+                <!--내용끝-->
+                </div>
+            </div>
+			<!--<? include "bottom.html"; ?>//-->
+			<!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+    </div>   
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <!--<script src="js/jquery-3.4.1.min.js"></script>//-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <link rel="stylesheet" href="js/jquery-ui.min.css">
+    <script src="js/jquery-ui.min.js"></script>
+     <script src="js/area.js"></script>
+    <script src="cordova.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");
+            var mgrade=localStorage.getItem("mgrade");
+            var msingu=localStorage.getItem("msingu");                          
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+            ////////////////////////////////////////////////////////////////////////////////////
+            $('[data-toggle="tooltip"]').tooltip();
+            var otype;
+            //var Now = new Date().toLocaleTimeString(); 
+            var Now = new Date()                                    // 현재 날짜 및 시간
+            var nowYear =  Now.getFullYear();                       // 년도
+            var nowMonth = ('0' + (Now.getMonth() + 1)).slice(-2);  // 월
+            var nowDay =   ('0' + Now.getDate()).slice(-2);         // 일
+            var nowYoil =  Now.getDay();                            // 요일
+            var nowHour =  ('0' + Now.getHours()).slice(-2);        // 시
+            var nowMins =  ('0' + Now.getMinutes()).slice(-2);      // 분
+            var arr_holiday=['0101','0505','0508','0528','0606','0815','1002','1003','1225'];
+            var nowDate=nowMonth+''+nowDay;
+            var nowtime=nowHour+''+nowMins;
+            var strNowDate=nowYear+'-'+nowMonth+'-'+nowDay;
+            var startTime;
+            var endTime;
+            if(nowYoil=='6'){
+                startTime='0800';
+                endTime='1930';
+            }else if((nowYoil=='0') || (arr_holiday.indexOf(nowDate)  >= 0) ){
+                startTime='0800';
+                endTime='1800';
+            }else{
+                startTime='0800';
+                endTime='1930';
+            }     
+            $("#strNow").text(strNowDate);            
+            $("#bedal_info").val(strNowDate);
+            set_Yoil(strNowDate);	           
+            //console.log(startTime+'/'+nowtime+','+endTime+'/'+nowtime);                                                    
+            if(parseInt(startTime) > parseInt(nowtime) || parseInt(endTime) < parseInt(nowtime)){                
+                $("#type01").prop("checked", false);                
+                $("#type01").attr('disabled', true);
+                $("#type02").prop("checked", true);  
+                $("#bedal_shop").val(''); 
+                $("#bedal_id").val('');                 
+            }
+            $('#type01').click(function() {                                          
+                $("#bedal_shop").val('이지플라워(본부)');                
+                $("#show_div_bedalArea").hide();
+            });
+            $('#type02').click(function() {  
+                $("#bedal_shop").val('');
+                $("#bedal_id").val(''); 
+            });
+            $('#now').click(function() {  
+                $("#now").prop("checked", true);                                
+                $("#dday").prop("checked", false);                         
+                $("#div_bedalTime").hide();
+            });
+            $('#dday').click(function() {  
+                $("#now").prop("checked", false);                                
+                $("#dday").prop("checked", true);                         
+                $("#div_bedalTime").show();
+            });
+            $('#bedal_a2').change(function(){
+                var a1=$("#bedal_a1 option:selected").val();
+                var a2=$("#bedal_a2 option:selected").val();
+                otype=$("input:radio[name=otype]:checked").val();
+                if(a1!='' && a2!='' && otype=='02'){                     
+                    $("#div_bedalArea").show();                    
+                    show_div_bedalArea(a1,a2);                
+                }else{
+                    $("#div_bedalArea").hide();
+                }
+            });
+            ///////////////////////////////////////////////////
+            var gubun;
+            var search_it_name='';
+            set_ProductList('WRE','');
+            $("#product_type").change(function(){
+                var product_type_text = $("#product_type option:selected").text();
+                var product_type_value = $("#product_type option:selected").val();
+                var product_type_wt = $("#product_type option:selected").attr("wt");                
+                //console.log(product_type_text+'/'+product_type_value+'/'+product_type_wt);
+                if(product_type_value==''){
+                    $("#product").val('');
+                }else{
+                    $("#product").val(product_type_text);
+                }
+            });
+            $('#btnProducts').click(function(){                
+                $("#div_products").toggle();                
+            });
+            $('#gubun').change(function(){                
+                gubun=$("#gubun option:selected").val();                
+                $("#search_it_name").val('');
+                set_ProductList(gubun,'');                
+            });
+            $('#btnSearch_it_name').click(function(){
+                gubun=$("#gubun option:selected").val();
+                search_it_name=$("#search_it_name").val();
+                set_ProductList(gubun,search_it_name);
+            });            
+            ///////////////////////////////////////////////////
+            //m1,send_money/m2,option_money/sumT,sobiza
+            $('#m1').change(function(){
+                prdprice('1');
+            });
+            $('#m2').change(function(){
+                prdprice('2');
+            });
+            ///////////////////////////////////////////////////  
+            $('#btnRibbon').click(function() { 
+                 $("#div_ribbon1").toggle();                 
+            }); 
+            $('#m3').change(function(){
+                var rtext=$("#m3 option:selected").val();                
+                $('#ribbon1').val(rtext);
+            });
+            $('#r1').click(function() {                   
+                for(var i=1;i<=17;i++){                   
+                   $("#r"+i).removeAttr('style');
+                }                
+                $('#r1').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();                
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝結婚')>祝結婚 (축결혼)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝華婚')>祝華婚 (축화혼)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝約婚')>祝約婚 (축약혼)</td><td scope='col' width='50%' onclick=set_ribbon1('祝成婚')>祝成婚 (축성혼)</td></tr>");                            
+            });            
+            $('#r2').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r2').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝生日')>祝生日 (축생일)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝生辰')>祝生辰 (축생신)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝回甲')>祝回甲 (축회갑)[60세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝壽宴')>祝壽宴 (축수연)[60세]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝壽筵')>祝壽筵 (축수연)[60세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝古稀')>祝古稀 (축고희)[70세]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝喜壽')>祝喜壽 (축희수)[77세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝傘壽')>祝傘壽 (축산수)[80세]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝米壽')>祝米壽 (축미수)[88세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝白壽')>祝白壽 (축백수)[99세]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝上壽')>祝上壽 (축상수)[100세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝茶壽')>祝茶壽 (축다수)[108세]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝天壽')>祝天壽 (축천수)[120세]</td><td scope='col' width='50%' onclick=set_ribbon1('祝九旬')>祝九旬 (축구순)[[90세]</td></tr>");                
+            });            
+            $('#r3').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r3').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝開業')>祝開業 (축개업)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝發展')>祝發展 (축발전)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝成業')>祝成業 (축성업)</td><td scope='col' width='50%' onclick=set_ribbon1('祝繁榮')>祝繁榮 (축번영)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝移轉')>祝移轉 (축이전)</td><td scope='col' width='50%' onclick=set_ribbon1('祝開場')>祝開場 (축개장)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝創立')>祝創立 (축창립)</td><td scope='col' width='50%' onclick=set_ribbon1('祝創立第00週年記念')>祝創立第00週年記念 (축창립제00주년기념)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝創刊')>祝創刊 (축창간)</td><td scope='col' width='50%' onclick=set_ribbon1('祝創設')>祝創設 (축창설)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝開院')>祝開院 (축개원)</td><td scope='col' width='50%' onclick=set_ribbon1('祝開店')>祝開店 (축개점)</td></tr>");                
+            });           
+            $('#r4').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r4').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝優勝')>祝優勝 (축우승)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝施')>祝施 (축시)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝當選')>祝當選 (축당선)</td><td scope='col' width='50%' onclick=set_ribbon1('祝入選')>祝入選 (축입선)</td></tr><tr>");
+            });            
+            $('#r5').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r5').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝入宅')>祝入宅 (축입택)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝入住')>祝入住 (축입주)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝家和萬事成')>祝家和萬事成 (축가화만사성)</td><td scope='col' width='50%'>&nbsp;</td></tr>");
+            });            
+            $('#r6').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r6').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝落成')>祝落成 (축낙성)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝起工')>祝起工 (축기공)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝着工')>祝着工 (축착공)</td><td scope='col' width='50%' onclick=set_ribbon1('祝竣工')>祝竣工 (축준공)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝完工')>祝完工 (축완공)</td><td scope='col' width='50%' onclick=set_ribbon1('祝開通')>祝開通 (축개통)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝竣役')></td>祝竣役 (축준역)<td scope='col' width='50%'>&nbsp;</td></tr>");
+            });            
+            $('#r7').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r7').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝展覽會')>祝展覽會 (축전람회)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝展示會')>祝展示會 (축전시회)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝品評會')>祝品評會 (축품평회)</td><td scope='col' width='50%' onclick=set_ribbon1('祝博覽會')>祝博覽會 (축박람회)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝蓮奏會')>祝蓮奏會 (축연주회)</td><td scope='col' width='50%' onclick=set_ribbon1('祝獨奏會')>祝獨奏會 (축독주회)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝個人展')>祝個人展 (축개인전)</td><td scope='col' width='50%' onclick=set_ribbon1('祝獨唱會')>祝獨唱會 (축독창회)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝發表會')>祝發表會 (축발표회)</td><td scope='col' width='50%'>&nbsp;</td></tr>");
+            });            
+            $('#r8').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r8').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝長老將立')>祝長老將立 (축장로장립)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝獻堂')>祝獻堂 (축헌당)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝入堂')>祝入堂 (축입당)</td><td scope='col' width='50%' onclick=set_ribbon1('祝洗禮')>祝洗禮 (축세례)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝勸士就任')>祝勸士就任 (축권사취임)</td><td scope='col' width='50%' onclick=set_ribbon1('祝牧師委任')>祝牧師委任 (축목사위임)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝牧師按手')>祝牧師按手 (축목사안수)</td><td scope='col' width='50%' onclick=set_ribbon1('祝執事按手')>祝執事按手 (축집사안수)</td></tr>");
+            });            
+            $('#r9').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r9').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祈快癒')>祈快癒 (기쾌유)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝完快')>祝完快 (축완쾌)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('快癒')>快癒 (쾌유)</td><td scope='col' width='50%' onclick=set_ribbon1('祝快癒')>祝快癒 (축쾌유)</td></tr>");
+            });            
+            $('#r10').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r10').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('紙婚式')>紙婚式 (지혼식)[1주년]</td><td scope='col' width='50%'  onclick=set_ribbon1('藁婚式')>藁婚式 (고혼식)[2주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('菓婚式')>菓婚式 (과혼식)[3주년]</td><td scope='col' width='50%' onclick=set_ribbon1('革婚式')>革婚式 (혁혼식)[4주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('木婚式')>木婚式 (목혼식)[5주년]</td><td scope='col' width='50%' onclick=set_ribbon1('花婚式')>花婚式  (화혼식)[7주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('錫婚式')>錫婚式 (석혼식)[10주년]</td><td scope='col' width='50%' onclick=set_ribbon1('摩婚式')>摩婚式 (마혼식)[12주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('銅婚式')>銅婚式 (동혼식)[15주년]</td><td scope='col' width='50%' onclick=set_ribbon1('陶婚式')>陶婚式 (도혼식)[20주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('銀婚式')>銀婚式 (은혼식)[25주년]</td><td scope='col' width='50%' onclick=set_ribbon1('眞珠婚式')>眞珠婚式 (진주혼식)[30주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('珊湖婚式')>珊湖婚式 (산호혼식)[35주년]</td><td scope='col' width='50%' onclick=set_ribbon1('紅玉婚式')>紅玉婚式 (홍옥혼식)[45주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('金婚式')>金婚式 (금혼식)[50주년]</td><td scope='col' width='50%' onclick=set_ribbon1('金剛婚式')>金剛婚式 (금강혼식)[60주년]</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('回婚式')>回婚式 (회혼식)[60주년]</td><td scope='col' width='50%' onclick=set_ribbon1('祝結婚記念日')>祝結婚記念日 (축결혼기념일)</td></tr>");
+            });
+            $('#r11').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r11').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝出産')>祝出産 (축출산)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝順産')>祝順産 (축순산)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝得男')>祝得男 (축득남)</td><td scope='col' width='50%' onclick=set_ribbon1('祝得女')>祝得女 (축득녀)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝誕生')>축탄생 (祝誕生)</td><td scope='col' width='50%'>&nbsp;</td></tr>");
+            });
+            $('#r12').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r12').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('謹弔')>謹弔 (근조)</td><td scope='col' width='50%'  onclick=set_ribbon1('賻儀')>賻儀 (부의)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('弔意')>弔意 (조의)</td><td scope='col' width='50%' onclick=set_ribbon1('追慕')>追慕 (추모)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('追悼')>追悼 (추도)</td><td scope='col' width='50%' onclick=set_ribbon1('哀棹')>哀棹 (애도)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('慰靈')>慰靈 (위령)</td><td scope='col' width='50%'>&nbsp;</td></tr>");
+            });
+            $('#r13').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r13').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝就任')>祝就任 (축취임)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝轉任')>祝轉任 (축전임)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝榮轉')>祝榮轉 (축영전)</td><td scope='col' width='50%' onclick=set_ribbon1('祝昇進')>祝昇進 (축승진)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝榮進')>祝榮進 (축영진)</td><td scope='col' width='50%' onclick=set_ribbon1('祝赴任')>祝赴任 (축부임)</td></tr>");
+            });
+            $('#r14').click(function() {
+                for(var i=1;i<18;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r14').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝入學')>祝入學 (축입학)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝卒業')>祝卒業 (축졸업)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝合格')>祝合格 (축합격)</td><td scope='col' width='50%' onclick=set_ribbon1('祝博士學位記授與')>祝博士學位記授與 (축박사학위기수여)</td></tr>");
+            });            
+            $('#r15').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r15').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝進級')>祝進級 (축진급)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝昇進')>祝昇進 (축승진)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝轉役')>祝轉役 (축전역)</td><td scope='col' width='50%' onclick=set_ribbon1('祝就任')>祝就任 (축취임)</td></tr>");
+            });
+            $('#r16').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r16').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('謹賀新年')>謹賀新年 (근하신년)</td><td scope='col' width='50%'  onclick=set_ribbon1('送舊迎新')>送舊迎新 (송구영신)</td></tr>");
+            });            
+            $('#r17').click(function() {
+                for(var i=1;i<=17;i++){
+                   $("#r"+i).removeAttr('style');
+                }
+                $('#r17').css({'background':'#666','color':'#fff'});
+                $('#r1_item').empty();
+                $('#r1_item').html("<tr><td scope='col' width='50%' onclick=set_ribbon1('祝出刊')>祝出刊 (축출간)</td><td scope='col' width='50%'  onclick=set_ribbon1('祝創刊')>祝創刊 (축창간)</td></tr><tr><td scope='col' width='50%' onclick=set_ribbon1('祝發刊')>祝發刊 (축발간)</td><td scope='col' width='50%'>&nbsp;</td></tr>");
+            });                   
+            
+            $("#btnRibbon2").click(function(){
+                $("#div_ribbon2").toggle();                                
+            });
+            var search_ribbon2=''; 
+            set_ribbon2List(mid,'');
+            $("#btnSearchR2").click(function(){
+                $('#r2_item').empty();
+                search_ribbon2=$("#search_ribbon2").val(); 
+                $("#search_ribbon2").val('');               
+                set_ribbon2List(mid,search_ribbon2);                
+            });
+            ////////////////////////////////////////////////////////////////////            
+            set_ribbon1List(mid);
+            $("#btnRibbon1").click(function(){
+                $("#div_ribbon1List").toggle();
+            });
+            ////////////////////////////////////////////////////////////////////
+            $("#btnWriteR1").click(function(){
+                var ribbon1=$("#ribbon1").val();
+                if(ribbon1!=''){
+                    saveRibbon1(mid,ribbon1);
+                }                
+            });
+            $("#btnWriteR2").click(function(){
+                var ribbon2=$("#ribbon2").val();
+                if(ribbon2!=''){
+                    saveRibbon2(mid,ribbon2);
+                }
+            });           
+            $("#btnCard").click(function(){
+                $("#div_card").toggle();
+            });
+            $('#c1').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c1').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.`)'>결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.`)'>결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.</td></tr>  <tr><td scope='col' onclick='set_card(`두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.`)'>두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.`)'>두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`세상에서 가장 아름답고 행복한 부부 되세요.`)'>세상에서 가장 아름답고 행복한 부부 되세요.</td></tr><tr><td scope='col' onclick='set_card(`엄마, 아빠 결혼 기념일을 진심으로 축하합니다. 더욱 더 행복하세요.`)'>엄마, 아빠 결혼 기념일을 진심으로 축하합니다. 더욱 더 행복하세요.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.`)'>결혼을 축하하며 두 분의 앞날에 행복하기를 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.`)'>결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다.</td></tr><tr><td scope='col' onclick'set_card(`두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.`)'>두 사람의 소중한 결합을 축하하며 더없이 행복한 부부 되시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`두 사람의 소중한 결합을 기뻐하며 서로 이해하고 사랑하는 부부 되시기 바랍니다.`)'>두 사람의 소중한 결합을 기뻐하며 서로 이해하고 사랑하는 부부 되시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`가내에 경사맞으심을 축하하며 화목한 가정 이루시길 기원합니다.`)'>가내에 경사맞으심을 축하하며 화목한 가정 이루시길 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`새 식구 맞으심을 축하하며 화목한 가정 이루시길 기원합니다.`)'>새 식구 맞으심을 축하하며 화목한 가정 이루시길 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`아드님(따님)의 결혼을 축하하며 앞날의 행복을 기원합니다.`)'>아드님(따님)의 결혼을 축하하며 앞날의 행복을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.`)'>두 분의 결혼기념일을 축하하며 앞날의 행복을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 금혼식을 진심으로 축하하오며 두분의 깊은 사랑에 경의를 표합니다.`)'>뜻깊은 금혼식을 진심으로 축하하오며 두분의 깊은 사랑에 경의를 표합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 회혼례를 진심으로 축하하오며 두 분께 축배를 올립니다.`)'>뜻깊은 회혼례를 진심으로 축하하오며 두 분께 축배를 올립니다.</td></tr><tr><td scope='col' onclick='set_card(`결혼 기념일을 축하한다. 앞으로도 더 아끼고 사랑하는 부부가 되어라.`)'>결혼 기념일을 축하한다. 앞으로도 더 아끼고 사랑하는 부부가 되어라.</td></tr><tr><td scope='col' onclick='set_card(`세상에서 가장 아름답고 행복한 부부 되세요.`)'>세상에서 가장 아름답고 행복한 부부 되세요.</td></tr><tr><td scope='col' onclick='set_card(`기쁜 자리 함께 못하여 죄송합니다. 두 분 앞날에 밝은 웃음만 가득하기를 빕니다.`)'>기쁜 자리 함께 못하여 죄송합니다. 두 분 앞날에 밝은 웃음만 가득하기를 빕니다.</td></tr><tr><td scope='col'  onclick='set_card(`결혼을 축하하며 행복하기 바란다.`)'>결혼을 축하하며 행복하기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 복된 새 가정 이루기 바란다.')`>결혼을 축하하며 복된 새 가정 이루기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 모든 이의 축복 속에 행복하게 살기 바란다.`)'>결혼을 축하하며 모든 이의 축복 속에 행복하게 살기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`결혼을 축하하며 서로 존중하고 더 많이 사랑하는 부부가 되기 바란다.`)'>결혼을 축하하며 서로 존중하고 더 많이 사랑하는 부부가 되기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`결혼 기념일을 축하하며 두 분의 앞날에 사랑과 행복이 가득하시기를 기원합니다.`)'>결혼 기념일을 축하하며 두 분의 앞날에 사랑과 행복이 가득하시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`결혼 기념일을 진심으로 축하하며 더욱 행복한 가정 이루시기를 기원합니다.`)'>결혼 기념일을 진심으로 축하하며 더욱 행복한 가정 이루시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`앞으로도 서로를 더 아끼고 사랑하는 부부 되길 바랍니다.`)'>앞으로도 서로를 더 아끼고 사랑하는 부부 되길 바랍니다.</td></tr>");
+            });
+            $('#c2').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c2').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`오늘은 우리의 결혼기념일, 언제까지고 당신을 아끼고 사랑하겠소.`)'>오늘은 우리의 결혼기념일, 언제까지고 당신을 아끼고 사랑하겠소.</td></tr><tr><td scope='col' onclick='set_card(`오늘은 우리의 결혼기념일. 서로 더 사랑하고 아끼는 부부가 됩시다.`)'>오늘은 우리의 결혼기념일. 서로 더 사랑하고 아끼는 부부가 됩시다.</td></tr>  <tr><td scope='col' onclick='set_card(`우리의 결혼기념일을 축하하며 우리 가정의 행복을 위해 함께 노력합시다.`)'>우리의 결혼기념일을 축하하며 우리 가정의 행복을 위해 함께 노력합시다.</td></tr><tr><td scope='col' onclick='set_card(`여보 행복해요. 기쁜 오늘을 축하해요.`)'>여보 행복해요. 기쁜 오늘을 축하해요.</td></tr><tr><td scope='col' onclick='set_card(`하늘이 우리를 부를때까지 여보, 사랑합니다.`)'>하늘이 우리를 부를때까지 여보, 사랑합니다.</td></tr><tr><td scope='col' onclick='set_card(`00야! 1년은 10년 같이, 10년을 1년 같이..언제나 변함없이 항상 좋은 남편으로 남고싶어. 결혼기념일을 기뻐하며 내 사랑을 이 꽃에 담아보낸다`)'>00야! 1년은 10년 같이, 10년을 1년 같이..언제나 변함없이 항상 좋은 남편으로 남고싶어. 결혼기념일을 기뻐하며 내 사랑을 이 꽃에 담아보낸다</td></tr><tr><td scope='col' onclick='set_card(`우리의 결혼기념일을 축하하며 우리 가정의 행복을 위해 함께 노력합시다.`)'>우리의 결혼기념일을 축하하며 우리 가정의 행복을 위해 함께 노력합시다.</td></tr><tr><td scope='col' onclick='set_card(`여보 행복해요. 기쁜 오늘을 축하해요.`)'>여보 행복해요. 기쁜 오늘을 축하해요.</td></tr><tr><td scope='col' onclick='set_card(`결혼 전의 많은 약속 다 충실히 지켰다는 말 못하겠소. 하지만 앞으로는 떳떳하게 말할 수 있을만큼 노력하겠소. 사랑하오`)'>결혼 전의 많은 약속 다 충실히 지켰다는 말 못하겠소. 하지만 앞으로는 떳떳하게 말할 수 있을만큼 노력하겠소. 사랑하오</td></tr><tr><td scope='col' onclick='set_card(`하늘은 우리를 하나로 묶어주었고, 우리 서로 소중히 여기며 살아왔고 또 살아갈 것입니다.`)'>하늘은 우리를 하나로 묶어주었고, 우리 서로 소중히 여기며 살아왔고 또 살아갈 것입니다.</td></tr><tr><td scope='col' onclick='set_card(`하늘이 우리를 부를 때까지. 여보, 사랑합니다.`)'>하늘이 우리를 부를 때까지. 여보, 사랑합니다.</td></tr><tr><td scope='col' onclick='set_card(`축결혼기념일`)'>축결혼기념일</td></tr><tr><td scope='col' onclick='set_card(`결혼 ○주년을 축하하며, 항상 곁에서 힘이 되어준 당신에게 고맙고 앞으로도 서로에게 작은 희망과 사랑을 줄 수 있는 부부가 됩시다!`)'>결혼 ○주년을 축하하며, 항상 곁에서 힘이 되어준 당신에게 고맙고 앞으로도 서로에게 작은 희망과 사랑을 줄 수 있는 부부가 됩시다!</td></tr><tr><td scope='col' onclick='set_card(`오늘은 우리의 결혼기념일, 언제까지고 당신을 아끼고 사랑하겠소.`)'>오늘은 우리의 결혼기념일, 언제까지고 당신을 아끼고 사랑하겠소.</td></tr>");
+            });
+            $('#c3').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c3').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`생신을 진심으로 축하드립니다.`)'>생신을 진심으로 축하드립니다.</td></tr><tr><td scope='col' onclick='set_card(`생신을 진심으로 축하하오며 건강과 행복을 기원합니다.`)'생신을 진심으로 축하하오며 건강과 행복을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`행복한 생일을 진심으로 축하합니다.`)'>행복한 생일을 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`생일을 축하하며 가정의 건강과 행복을 기원합니다.`)'>생일을 축하하며 가정의 건강과 행복을 기원합니다.</td></tr>   <tr><td scope='col' onclick='set_card(`생일 축하해요. 늘 건강하고 즐겁게 보내세요.`)'>생일 축하해요. 늘 건강하고 즐겁게 보내세요.</td></tr><tr><td scope='col' onclick='set_card(`사랑하는 당신의 생일 진심으로 축하합니다.`)'>사랑하는 당신의 생일 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`생일을 축하하며 더욱 복된 삶이 되기 바란다.`)'>생일을 축하하며 더욱 복된 삶이 되기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`생일을 축하하며 건강과 행운이 함께 하기 바란다.`)'>생일을 축하하며 건강과 행운이 함께 하기 바란다.</td></tr> <tr><td scope='col' onclick='set_card(`생일 축하해. 언제나 밝은 웃음 간직하길 바란다.`)'>생일 축하해. 언제나 밝은 웃음 간직하길 바란다.</td></tr><tr><td scope='col' onclick='set_card(`생신의 기쁨을 함께 하지 못해 죄송합니다. 멀리서나마 축배를 올립니다.`)'>생신의 기쁨을 함께 하지 못해 죄송합니다. 멀리서나마 축배를 올립니다.</td></tr><tr><td scope='col' onclick='set_card(`변함없이 사랑하는 당신의 생일을 함께 기뻐합니다. 사랑해요.`)'>변함없이 사랑하는 당신의 생일을 함께 기뻐합니다. 사랑해요.</td></tr><tr><td scope='col' onclick='set_card(`사랑하는 엄마의 생일 함께 하지 못해 가슴 아파요.`)'>사랑하는 엄마의 생일 함께 하지 못해 가슴 아파요.</td></tr><tr><td scope='col' onclick='set_card(`너의 생일을 함께 하지 못해 아쉽지만 마음은 항상 너의 곁에 있단다.`)'>너의 생일을 함께 하지 못해 아쉽지만 마음은 항상 너의 곁에 있단다.</td></tr><tr><td scope='col' onclick='set_card(`넌 늘 나에게 멋없는 남자라고 투정부렸지. 나 멋은 없는지 몰라도 널 생각하는 내 마음은 세상에서 제일이니까 앞으로 많이 노력할게.`)'>넌 늘 나에게 멋없는 남자라고 투정부렸지. 나 멋은 없는지 몰라도 널 생각하는 내 마음은 세상에서 제일이니까 앞으로 많이 노력할게.</td></tr>  <tr><td scope='col' onclick='set_card(`세상의 어떠한 은총보다 감사케 하는 것은 당신입니다. 사랑합니다.`)'>세상의 어떠한 은총보다 감사케 하는 것은 당신입니다. 사랑합니다.</td></tr><tr><td scope='col' onclick='set_card(`너에게 너랑 닮은 꽃을 보낸다.꽃 받으니까 좋지? 이것 말고 더 좋은 선물을 준비했어. 그건 바로 나야.`)'>너에게 너랑 닮은 꽃을 보낸다.꽃 받으니까 좋지? 이것 말고 더 좋은 선물을 준비했어. 그건 바로 나야.</td></tr><tr><td scope='col' onclick='set_card(`태어나서 처음으로 여자에게 꽃을 보내는데 많이 쑥스럽다.`)'>태어나서 처음으로 여자에게 꽃을 보내는데 많이 쑥스럽다.</td></tr>");
+            });
+            $('#c4').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c4').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`성탄절을 맞아 온 가정에 기쁨과 사랑이 넘치기를 기원합니다.`)'>성탄절을 맞아 온 가정에 기쁨과 사랑이 넘치기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`사랑과 축복의 종소리 온 세상 가득한 성탄절 되소서.`)'>사랑과 축복의 종소리 온 세상 가득한 성탄절 되소서.</td></tr><tr><td scope='col' onclick='set_card(`성탄절을 축하하며 주님의 은총이 온누리에 가득하기를 기원합니다.`)'>성탄절을 축하하며 주님의 은총이 온누리에 가득하기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`성탄절을 맞아 온 가정에 기쁨과 사랑이 넘치기를 기원합니다.`)'>성탄절을 맞아 온 가정에 기쁨과 사랑이 넘치기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`성탄절을 맞아 예수님의 사랑이 온 누리에 가득하기를 기원합니다.`)'>성탄절을 맞아 예수님의 사랑이 온 누리에 가득하기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`사랑과 축복의 종소리 온 세상 가득한 성탄절 되소서.`)'>사랑과 축복의 종소리 온 세상 가득한 성탄절 되소서.</td></tr><tr><td scope='col' onclick='set_card(`메리 크리스마스! 좋은 날, 좋은 사람과 함께 하는 성탄절이 되기를 바란다.`)'>메리 크리스마스! 좋은 날, 좋은 사람과 함께 하는 성탄절이 되기를 바란다.</td></tr><tr><td scope='col' onclick='set_card(`성탄절과 새해를 축하하며 뜻한 바 모든 일 성취하기를 빈다.`)'>성탄절과 새해를 축하하며 뜻한 바 모든 일 성취하기를 빈다.</td></tr>");
+            });
+            $('#c5').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c5').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`늘 잘 해 주지 못해 미안해.영원히 사랑해.`)'>늘 잘 해 주지 못해 미안해.영원히 사랑해.</td></tr><tr><td scope='col' onclick='set_card(`오늘은 너랑 만난지 00 일이야.`)'>오늘은 너랑 만난지 00 일이야.</td></tr><tr><td scope='col' onclick='set_card(`우리가 만난 날보다 더 사랑하고 우리가 아꼈던 마음보다 더 서로를 아끼자.`)'>우리가 만난 날보다 더 사랑하고 우리가 아꼈던 마음보다 더 서로를 아끼자.</td></tr>");
+            });
+            $('#c6').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c6').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`성년됨을 축하합니다. 이웃과 사회에 큰 일꾼이 되기 바랍니다.`)'>성년됨을 축하합니다. 이웃과 사회에 큰 일꾼이 되기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`이제 너도 성인이 되었구나. 축하해.`)'>이제 너도 성인이 되었구나. 축하해.</td></tr><tr><td scope='col' onclick='set_card(`성년됨을 축하하며 앞날의 발전을 빈다.`)'>성년됨을 축하하며 앞날의 발전을 빈다.</td></tr><tr><td scope='col' onclick='set_card(`성년이 된 우리, 푸른 미래를 마음껏 펼쳐 나가자.`)'>성년이 된 우리, 푸른 미래를 마음껏 펼쳐 나가자.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 성년의 날을 맞아 앞날에 축복있기를 기원해.`)'>뜻깊은 성년의 날을 맞아 앞날에 축복있기를 기원해.</td></tr><tr><td scope='col' onclick='set_card(`성년됨을 축하합니다. 이웃과 사회에 큰 일꾼이 되기 바랍니다.`)'>성년됨을 축하합니다. 이웃과 사회에 큰 일꾼이 되기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`성년됨을 축하하며 마음의 장미 스무송이 드려요.`)'>성년됨을 축하하며 마음의 장미 스무송이 드려요.</td></tr><tr><td scope='col' onclick='set_card(`성년이 된 것을 축하하며 항상 드높은 꿈을 간직한 젊은이가 되어 다오.`)'>성년이 된 것을 축하하며 항상 드높은 꿈을 간직한 젊은이가 되어 다오.</td></tr><tr><td scope='col' onclick='set_card(`성년이 된 우리, 푸른 미래를 마음껏 펼쳐 나가자.`)'>성년이 된 우리, 푸른 미래를 마음껏 펼쳐 나가자.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 성년의 날을 맞아 앞날에 축복있기를 기원해.`)'>뜻깊은 성년의 날을 맞아 앞날에 축복있기를 기원해.</td></tr><tr><td scope='col' onclick='set_card(`이제 미래는 우리의 것. 부끄러움 없는 젊은이가 되자.`)'>이제 미래는 우리의 것. 부끄러움 없는 젊은이가 되자.</td></tr><tr><td scope='col' onclick='set_card(`성년됨을 진심으로 축하한다. 우리 변함없는 우정을 간직하자.`)'>성년됨을 진심으로 축하한다. 우리 변함없는 우정을 간직하자.</td></tr>");
+            });
+            $('#c7').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c7').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`순산을 축하하며 산모의 건강을 기원합니다.`)'>순산을 축하하며 산모의 건강을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`득남(녀)을 축하하오며 산모의 건강을 기원합니다.`)'>득남(녀)을 축하하오며 산모의 건강을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`이제 아빠 엄마가 되셨군요. 축하합니다.`)'>이제 아빠 엄마가 되셨군요. 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`바라던 아기를 보셨다니 참으로 반갑고 기쁩니다.`)'>바라던 아기를 보셨다니 참으로 반갑고 기쁩니다.</td></tr><tr><td scope='col' onclick='set_card(`귀여운 왕자(공주)님의 탄생을 축하하며 산모의 건강을 기원합니다`)'>귀여운 왕자(공주)님의 탄생을 축하하며 산모의 건강을 기원합니다</td></tr><tr><td scope='col' onclick='set_card(`이제 아빠(엄마)가 되었구나. 축하한다.`)'>이제 아빠(엄마)가 되었구나. 축하한다.</td></tr><tr><td scope='col' onclick='set_card(`예쁜 조카가 태어나서 너무 기뻐요. 축하해요.`)'>예쁜 조카가 태어나서 너무 기뻐요. 축하해요.</td></tr><tr><td scope='col' onclick='set_card(`사랑스런 아기의 탄생을 축하하며 산모와 아기의 건강을 빈다.`)'>사랑스런 아기의 탄생을 축하하며 산모와 아기의 건강을 빈다.</td></tr>");
+            });
+            $('#c8').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c8').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`아기의 백일(첫돌)을 진심으로 축하합니다.`)'>아기의 백일(첫돌)을 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`아기의 백일(첫돌)을 축하하며 더욱 건강하게 자라길 기원합니다.`)'>아기의 백일(첫돌)을 축하하며 더욱 건강하게 자라길 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`아기의 백일(첫돌)을 맞이한 아기에게 더없이 큰 사랑과 축복이 깃들기를 바랍니다.`)'>아기의 백일(첫돌)을 맞이한 아기에게 더없이 큰 사랑과 축복이 깃들기를 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`아기의 백일을 축하하며 더 건강하게 자라길 바란다.`)'>아기의 백일을 축하하며 더 건강하게 자라길 바란다.</td></tr><tr><td scope='col' onclick='set_card(`아기의 첫돌을 축하하며 귀엽고 튼튼하게 키우길 바란다.`)'>아기의 첫돌을 축하하며 귀엽고 튼튼하게 키우길 바란다.</td></tr>");
+            });
+            $('#c9').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c9').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`입학을 축하하며 앞날의 정진과 성취를 기원합니다.`)'>입학을 축하하며 앞날의 정진과 성취를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`입학을 축하한다. 더욱 더 끊임없이 노력하는 사람이 되기 바란다.`)'>입학을 축하한다. 더욱 더 끊임없이 노력하는 사람이 되기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`입학을 축하하며 뜻깊은 학창생활이 되기 바란다.`)'>입학을 축하하며 뜻깊은 학창생활이 되기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`졸업을 축하하며 앞날에 행운이 있기를 기원합니다.`)'>졸업을 축하하며 앞날에 행운이 있기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`졸업을 축하하며 큰 뜻 펼치기 바란다.`)'>졸업을 축하하며 큰 뜻 펼치기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`영광스러운 학위 받으심을 진심으로 축하합니다.`)'>영광스러운 학위 받으심을 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`사회로 첫발 내딛는 오늘을 축하하며 힘찬 전진을 기원합니다.`)'>사회로 첫발 내딛는 오늘을 축하하며 힘찬 전진을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`각고의 노력으로 얻은 오늘의 영광을 진심으로 축하한다.`)'>각고의 노력으로 얻은 오늘의 영광을 진심으로 축하한다.</td></tr><tr><td scope='col' onclick='set_card(`영광스러운 학위 받으심을 진심으로 축하합니다.`)'>영광스러운 학위 받으심을 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`고생 많았다. 합격했으니 이제는 원대한 포부를 마음껏 펼치기 바란다.`)'>고생 많았다. 합격했으니 이제는 원대한 포부를 마음껏 펼치기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`아드님(따님)의 합격을 축하하며 귀댁에 더 큰 기쁨 있기를 기원합니다.`)'>아드님(따님)의 합격을 축하하며 귀댁에 더 큰 기쁨 있기를 기원합니다.</td></tr>");
+            });             
+            $('#c10').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c10').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`부모님 더욱 건강하시고 만복 누리십시오.`)'>부모님 더욱 건강하시고 만복 누리십시오.</td></tr><tr><td scope='col' onclick='set_card(`높고 깊으신 부모님의 은혜에 머리 숙여 감사드립니다.`)'>높고 깊으신 부모님의 은혜에 머리 숙여 감사드립니다.</td></tr><tr><td scope='col' onclick='set_card(`엄마, 아빠 고맙습니다. 더욱 건강하세요.`)'>엄마, 아빠 고맙습니다. 더욱 건강하세요.</td></tr><tr><td scope='col' onclick='set_card(`부모님의 은혜에 깊이 감사하며 항상 건강하시기를 기원합니다.`)'>부모님의 은혜에 깊이 감사하며 항상 건강하시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`자주 찾아 뵙지 못해 죄송하오며 부모님의 은혜에 깊이 감사합니다.`)'>자주 찾아 뵙지 못해 죄송하오며 부모님의 은혜에 깊이 감사합니다.</td></tr><tr><td scope='col' onclick='set_card(`어머니의 은혜에 깊이 감사하여 항상 건강하시기를 기원합니다.`)'>어머니의 은혜에 깊이 감사하여 항상 건강하시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`멀리서나마 부모님의 은혜에 감사합니다. 항상 건강하시기 바랍니다.`)'>멀리서나마 부모님의 은혜에 감사합니다. 항상 건강하시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`선생님의 은혜에 감사합니다.`)'>선생님의 은혜에 감사합니다.</td></tr><tr><td scope='col' onclick='set_card(`사랑으로 이끌어 주신 선생님의 가르침에 깊이 감사합니다.`)'>사랑으로 이끌어 주신 선생님의 가르침에 깊이 감사합니다.</td></tr>");
+            });
+            $('#c11').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c11').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`승진을 축하하오며 더 큰 영광있기를 기원합니다.`)'>승진을 축하하오며 더 큰 영광있기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`승진을 축하하며 앞으로도 모든 일 뜻대로 되기를 기원합니다.`)'>승진을 축하하며 앞으로도 모든 일 뜻대로 되기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`영예로운 진급을 축하하며 무궁한 발전을 기원합니다.`)'>영예로운 진급을 축하하며 무궁한 발전을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`승진(영전)을 축하하며 더 큰 영광과 무궁한 발전을 기원합니다.`)'>승진(영전)을 축하하며 더 큰 영광과 무궁한 발전을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`진급을 축하하며 힘찬 전진을 기대한다.`)'>진급을 축하하며 힘찬 전진을 기대한다.</td></tr><tr><td scope='col' onclick='set_card(`영전을 축하하며 성공과 건투를 기원합니다.`)'>영전을 축하하며 성공과 건투를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`영전을 축하하며 앞날의 발전과 행운을 빈다.`)'>영전을 축하하며 앞날의 발전과 행운을 빈다.</td></tr>");
+            });
+            $('#c12').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c12').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`입후보하심을 (공천받으심을) 축하하며 당선 소식 기다리겠습니다.`)'>입후보하심을 (공천받으심을) 축하하며 당선 소식 기다리겠습니다.</td></tr><tr><td scope='col' onclick='set_card(`입후보하심을 (공천받으심을) 축하합니다. 당선의 영광 누리시기 바랍니다.`)'>입후보하심을 (공천받으심을) 축하합니다. 당선의 영광 누리시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`멀리서 성원의 뜻을 전하며 당선의 영광이 함께 할 것이라 믿습니다.`)'>멀리서 성원의 뜻을 전하며 당선의 영광이 함께 할 것이라 믿습니다.</td></tr><tr><td scope='col' onclick='set_card(`영광스런 당선을 진심으로 축하드립니다.`)'>영광스런 당선을 진심으로 축하드립니다.</td></tr><tr><td scope='col' onclick='set_card(`명예로운 당선을 축하하며 건투를 빕니다.`)'>명예로운 당선을 축하하며 건투를 빕니다.</td></tr>");
+            });
+            $('#c13').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c13').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`전시회를 축하하며 끊임없이 발전하기를 기원합니다.`)'>전시회를 축하하며 끊임없이 발전하기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`전시회를 축하하며 많은 호평 받으시기를 기원합니다.`)'>전시회를 축하하며 많은 호평 받으시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`공연을 축하하며 앞날의 영광을 기원합니다.`)'>공연을 축하하며 앞날의 영광을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 모임에 성원을 보내며 바라시는 일 이루시기 바랍니다.`)'>뜻깊은 모임에 성원을 보내며 바라시는 일 이루시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`영광이 가득한 오늘의 큰 잔치에 아낌없는 성원을 보냅니다.`)'>영광이 가득한 오늘의 큰 잔치에 아낌없는 성원을 보냅니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 대회에 참석하지 못함을 사과드리며 멀리서나마 뜨거운 성원을 보냅니다.`)'>뜻깊은 대회에 참석하지 못함을 사과드리며 멀리서나마 뜨거운 성원을 보냅니다.</td></tr><tr><td scope='col' onclick='set_card(`이번 발표회(전시회)에 기울인 노력만큼 보람과 기쁨이 함께 하기를 기원합니다.`)'>이번 발표회(전시회)에 기울인 노력만큼 보람과 기쁨이 함께 하기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`직접 보지 못해 아쉽게 생각하며 성공적인 발표회(전시회)가 되기를 바랍니다.`)'>직접 보지 못해 아쉽게 생각하며 성공적인 발표회(전시회)가 되기를 바랍니다.</td></tr>");
+            });
+            $('#c14').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c14').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`개업을 축하하며 뜻한 일 모두 성취하시기 바랍니다.`)'>개업을 축하하며 뜻한 일 모두 성취하시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`개교을 축하하며 앞날의 번영을 기원합니다.`)'>개교을 축하하며 앞날의 번영을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`개교을 축하하며 건투와 발전을 기원합니다.`)'>개교을 축하하며 건투와 발전을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`창립을 축하하며 앞날의 번영을 기원합니다.`)'>창립을 축하하며 앞날의 번영을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`창립기념일을 진심으로 축하합니다.`)'>창립기념일을 진심으로 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`창립기념일을 축하하며 앞으로 더욱 발전하시기를 기원합니다.`)'>창립기념일을 축하하며 앞으로 더욱 발전하시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 창립기념일을 맞아 앞날에 큰 번영을 기원합니다.`)'>뜻깊은 창립기념일을 맞아 앞날에 큰 번영을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`개원을 축하하며 건투와 발전을 기원합니다.`)'>개원을 축하하며 건투와 발전을 기원합니다.</td></tr>");
+            });
+            $('#c15').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c15').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`취임을 축하하오며 앞날의 더 큰 영광을 기원합니다.`)'>취임을 축하하오며 앞날의 더 큰 영광을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`취임을 진심으로 축하하오며 뜻한 바 모두 이루시기 바랍니다.`)'>취임을 진심으로 축하하오며 뜻한 바 모두 이루시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`명예로운 정년 퇴임하심을 축하합니다.`)'>명예로운 정년 퇴임하심을 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`퇴임을 맞아 앞으로 더욱 건강하시기를 기원합니다.`)'>퇴임을 맞아 앞으로 더욱 건강하시기를 기원합니다.</td></tr><tr><td scope='col' onclick'set_card(`무사히 정년퇴임하심을 축하하오며 앞으로 더욱 건강하시기를 기원합니다.`)'>무사히 정년퇴임하심을 축하하오며 앞으로 더욱 건강하시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`많은 노고에 깊이 감사드립니다.`)'>많은 노고에 깊이 감사드립니다.</td></tr> <tr><td scope='col' onclick='set_card(`그간의 빛나는 업적은 우리의 자랑으로 길이 기억될 것입니다.`)'>그간의 빛나는 업적은 우리의 자랑으로 길이 기억될 것입니다.</td></tr><tr><td scope='col' onclick='set_card(`그간 노고를 치하하며 앞날의 행운과 건강을 기원합니다.`)'>그간 노고를 치하하며 앞날의 행운과 건강을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`영예로운 정년 퇴임이 새인생의 출발점이 되시기를 기원합니다.`)'>영예로운 정년 퇴임이 새인생의 출발점이 되시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`그간의 업적을 기리며 앞날의 행운을 기원합니다`)'>그간의 업적을 기리며 앞날의 행운을 기원합니다</td></tr><tr><td scope='col' onclick='set_card(`취직을 축하하며 더욱 매진하여 큰 꿈 이루기 바란다.`)'>취직을 축하하며 더욱 매진하여 큰 꿈 이루기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`취직을 축하하며 원대한 포부 펼치기 바랍니다.`)'>취직을 축하하며 원대한 포부 펼치기 바랍니다.</td></tr>");
+            });
+            $('#c16').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c16').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`새집 마련을 축하합니다. 행복한 가정을 이루세요.`)'>새집 마련을 축하합니다. 행복한 가정을 이루세요.</td></tr><tr><td scope='col' onclick='set_card(`새집을 마련한 오늘의 기쁨이 더 큰 행복으로 이어지기 바랍니다.`)'>새집을 마련한 오늘의 기쁨이 더 큰 행복으로 이어지기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`너의 보금자리 마련을 축하하며 화목한 가정 이루기 바란다.`)'>너의 보금자리 마련을 축하하며 화목한 가정 이루기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 기공을 축하하며 앞날의 눈부신 번영을 기원합니다.`)'>뜻깊은 기공을 축하하며 앞날의 눈부신 번영을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`새 보금자리로 입주하심을 축하합니다.`)'>새 보금자리로 입주하심을 축하합니다.</td></tr><tr><td scope='col' onclick='set_card(`그간의 노력에 경의를 표하며 새집 마련의 기쁨을 함께 합니다.`)'>그간의 노력에 경의를 표하며 새집 마련의 기쁨을 함께 합니다.</td></tr><tr><td scope='col' onclick='set_card(`새 사옥으로의 이전을 축하하며 더 큰 발전 있기를 기원합니다.`)'>새 사옥으로의 이전을 축하하며 더 큰 발전 있기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`오늘의 뜻깊은 증축이 성공으로 비상하는 날개가 되기 바랍니다.`)'>오늘의 뜻깊은 증축이 성공으로 비상하는 날개가 되기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`새집 마련을 축하하며 새로운 마음으로 힘차게 나아가기를 기원합니다.`)'>새집 마련을 축하하며 새로운 마음으로 힘차게 나아가기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 기공을 축하하며 앞날의 눈부신 번영을 기원합니다.`)'>뜻깊은 기공을 축하하며 앞날의 눈부신 번영을 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻깊은 증축을 축하하며 앞날의 눈부신 번영을 기원합니다.`)'>뜻깊은 증축을 축하하며 앞날의 눈부신 번영을 기원합니다.</td></tr>");
+            });
+            $('#c17').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c17').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`삼가 조의를 표하오며 고인의 명복을 빕니다.`)'>삼가 조의를 표하오며 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`삼가 조의를 표하오며 고인의 유덕이 후세에 이어져 빛나기를 빕니다.`)'>삼가 조의를 표하오며 고인의 유덕이 후세에 이어져 빛나기를 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`큰 슬픔을 위로하오며 삼가 고인의 명복을 빕니다.`)'>큰 슬픔을 위로하오며 삼가 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`부친(모친)의 별세를 애도하며 삼가 고인의 명복을 빕니다.`)'>부친(모친)의 별세를 애도하며 삼가 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`고인의 별세를 애도하며 삼가 고인의 명복을 빕니다.`)'>고인의 별세를 애도하며 삼가 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`뜻밖의 비보에 슬픈 마음 금할 길 없습니다. 머리 숙여 고인의 명복을 빕니다.`)'>뜻밖의 비보에 슬픈 마음 금할 길 없습니다. 머리 숙여 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`평소 고인의 은덕을 되새기며 삼가 고인의 명복을 빕니다.`)'>평소 고인의 은덕을 되새기며 삼가 고인의 명복을 빕니다.</td></tr><tr><td scope='col' onclick='set_card(`부득이한 사정으로 조문치 못하여 죄송하오며 삼가 고인의 명복을 빕니다.`)'>부득이한 사정으로 조문치 못하여 죄송하오며 삼가 고인의 명복을 빕니다.</td></tr>");
+            });
+            $('#c18').click(function() {
+                for(var i=1;i<=18;i++){
+                   $("#c"+i).removeAttr('style');
+                }
+                $('#c18').css({'background':'#666','color':'#fff'});
+                $('#card_item').empty();
+                $('#card_item').html("<tr><td scope='col' onclick='set_card(`조속한 쾌유를 기원합니다.`)'>조속한 쾌유를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`하루 빨리 일어나시어 이전보다 더욱 건강해지시기를 기원합니다.`)'>하루 빨리 일어나시어 이전보다 더욱 건강해지시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`위로의 말씀 전하오며 하루 빨리 건강을 되찾으시기 바랍니다.`)'>위로의 말씀 전하오며 하루 빨리 건강을 되찾으시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`병환 속히 나으시어 건강한 모습으로 우리에게 돌아오시기를 기원합니다.`)'>병환 속히 나으시어 건강한 모습으로 우리에게 돌아오시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`병환 중에 계시다는 말씀 듣고도 찾아 뵙지 못하여 죄송합니다.`)'>병환 중에 계시다는 말씀 듣고도 찾아 뵙지 못하여 죄송합니다.</td></tr><tr><td scope='col' onclick='set_card(`퇴원하셨다니 반갑습니다. 몸조리 잘 하시어 더욱 건강을 되찾으시기 바랍니다.`)'>퇴원하셨다니 반갑습니다. 몸조리 잘 하시어 더욱 건강을 되찾으시기 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`용감한 아이니까 거뜬히 병을 이겨내리라 믿는다. 모두 널 지켜 줄 거야.`)'>용감한 아이니까 거뜬히 병을 이겨내리라 믿는다. 모두 널 지켜 줄 거야.</td></tr><tr><td scope='col' onclick='set_card(`입원 소식 듣고도 가보지 못하여 매우 미안하다. 빨리 건강 되찾기 바란다.`)'>입원 소식 듣고도 가보지 못하여 매우 미안하다. 빨리 건강 되찾기 바란다.</td></tr><tr><td scope='col' onclick='set_card(`병환 중이라는 말씀 듣고도 찾아 뵙지 못하여 죄송합니다. 조속한 쾌유를 바랍니다.`)'>병환 중이라는 말씀 듣고도 찾아 뵙지 못하여 죄송합니다. 조속한 쾌유를 바랍니다.</td></tr><tr><td scope='col' onclick='set_card(`병환 속히 나으시어 건강한 모습으로 우리에게 돌아오시기를 기원합니다.`)'>병환 속히 나으시어 건강한 모습으로 우리에게 돌아오시기를 기원합니다.</td></tr><tr><td scope='col' onclick='set_card(`입원 소식 듣고 놀랐어요. 하루 빨리 예전의 활기찬 모습을 보고 싶습니다.`)'>입원 소식 듣고 놀랐어요. 하루 빨리 예전의 활기찬 모습을 보고 싶습니다.</td></tr><tr><td scope='col' onclick='set_card(`편찮으시다는 소식 듣고 놀랐어요. 하루 빨리 건강을 되찾으시기 바랍니다.`)'>편찮으시다는 소식 듣고 놀랐어요. 하루 빨리 건강을 되찾으시기 바랍니다.</td></tr>");
+            });            
+            $('#send_money').keyup(function (e){
+                tot_sum();
+            });
+            $('#option_money').keyup(function (e){
+                tot_sum();
+            }); 
+            $('#btnBaljoo').click(function() {
+                reg_form();
+            });            
+            ////////////////////////////////////////////////////////////////////////////////////
+            $(".startDate").datepicker({
+                showOn : "both",
+                buttonImage : "img/icon_calender.gif",
+                buttonImageOnly : true,
+                dateFormat : "yy-mm-dd",
+                prevText : "이전 달",
+                nextText : "다음 달",
+                monthNames : ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+                monthNamesShort : ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+                dayNames : ["일", "월", "화", "수", "목", "금", "토"],
+                dayNamesShort : ["일", "월", "화", "수", "목", "금", "토"],
+                dayNamesMin : ["일", "월", "화", "수", "목", "금", "토"],
+                showMonthAfterYear : true,
+                changeMonth : true,
+                changeYear : true,
+                yearSuffix : "년",
+                minDate: 0	
+            });            
+          //////////////////////////////////////////////////////////////////////////////////////          
+          if(mgrade=='2' || mgrade=='3' || msingu=='S'){
+            $("#div_j1").hide();
+            $("#div_j2").show();
+          }
+        });
+        function set_ProductList(cat,search){            
+            var params = {'cat':cat,'search':search};              
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/productList.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {  
+                    var i=1;                  
+                    $.each(data, function(index, entry){                        
+                        if(i==1){
+                            $('#tbl_pList').empty();
+                            $('#tbl_pList').append("<tr>");
+                        }
+                        $('#tbl_pList').append("<td scope='col' width='33.3%' onclick=setProduct('"+entry['category']+"','"+removeSpecialChar(entry['it_name'])+"','"+entry['it_price']+"')><table><tr><td><img src='https://easyflower.co.kr/data/item/"+entry['it_img1']+"' width='85' height='85'></td></tr>  <tr><td>"+entry['it_name']+"</td></tr><tr><td>"+entry['it_price']+"</td></tr></table></td>");                        
+                        if(i % 3 ==0){
+                            $('#tbl_pList').append("</tr><tr>");
+                        }
+                        i++;
+                    });                                        
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }                
+        function setProduct(category,it_name,it_price){                     
+            $("#div_products").hide();            
+            $("#product_type option").each(function(){                
+                if($(this).val()==category){
+                     $(this).prop("selected", true);                
+                }
+            });            
+            $("#product").val(it_name);                       
+            var send_money=uncomma(it_price);
+            $("#send_money").val(send_money);
+            var option_money=$("#option_money").val()?$("#option_money").val():0;
+            tot_sum();
+        }
+        function set_ribbon1(rtext){
+             $("#m3").prop("selectedIndex", 0);            
+             $('#ribbon1').val(rtext); 
+             $("#div_ribbon1").hide();           
+        } 
+        function set_ribbon(rtext){                         
+             $('#ribbon1').val(rtext); 
+             $("#div_ribbon1List").hide();           
+        } 
+        function set_ribbon1List(mid){            
+            var params = {'mid':mid};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/ribbon1list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {   
+                    $('#r_item').empty();                 
+                    $.each(data, function(index, entry){                         
+                         $('#r_item').append("<tr><th scope='row'>+</th><td colspan='3' onclick=set_ribbon('"+removeSpecialChar(entry['favor_m'])+"')>"+entry['favor_m']+"</td></tr>");                                                       
+                    });                    
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            }); 
+        }
+        function set_ribbon2(rtext){
+             var r2_text1=rtext.replace('lt','<');
+             var r2_text2=r2_text1.replace('gt','>');
+             $('#ribbon2').val(r2_text2); 
+             $('#div_ribbon2').hide();
+        }        
+        function set_ribbon2List(mid,search_ribbon2){
+            var params = {'mid':mid,'search_ribbon2':search_ribbon2};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/ribbon2list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {              
+                    $('#r2_item').empty();      
+                    $.each(data, function(index, entry){                         
+                         $('#r2_item').append("<tr><th scope='row'>+</th><td colspan='3' onclick=set_ribbon2('"+removeSpecialChar(entry['favor_c'])+"')>"+entry['favor_c']+"</td></tr>");                                                       
+                    });                    
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });                           
+        }   
+        function saveRibbon1(mid,ribbon1){
+            var params = {'mid':mid,'ribbon1':ribbon1};            
+			$.ajax({
+				type: 'POST',
+				url: "https://easymember.co.kr/app/setRibbon1.php",
+				data : params,
+				contentType: "Content-Type: application/javascript",
+				dataType: "jsonp",
+				jsonp : "callback",        
+				success: function (data) {            					 
+					if(data[0]["result"]=='0'){
+						alert('즐겨찾는 메시지가 입력되지 않았습니다.');
+						return;				                                   
+					}else{			
+						alert('즐겨찾는 메시지가 입력 되었습니다.');				
+                        set_ribbon1List(mid);					
+					}                    
+				},
+				error: function (xhr, ajaxOptions, thrownError) {
+					alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+					//alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+				}
+			});
+        }
+        function saveRibbon2(mid,ribbon2){
+            var params = {'mid':mid,'ribbon2':ribbon2};            
+			$.ajax({
+				type: 'POST',
+				url: "https://easymember.co.kr/app/setRibbon2.php",
+				data : params,
+				contentType: "Content-Type: application/javascript",
+				dataType: "jsonp",
+				jsonp : "callback",        
+				success: function (data) {            					 
+					if(data[0]["result"]=='0'){
+						alert('즐겨찾는 업체명이 입력되지 않았습니다.');
+						return;				                                   
+					}else{			
+						alert('즐겨찾는 업체명이 입력 되었습니다.');				
+                        set_ribbon2List(mid,'');						
+					}                    
+				},
+				error: function (xhr, ajaxOptions, thrownError) {
+					alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+					//alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+				}
+			});
+        }
+        function set_card(ctext){            
+            $('#card').val(ctext);
+            $("#div_card").hide();
+        }
+        function removeSpecialChar(str) {          
+            const specialCharsRegex = /[ !@#$%^&*_+\-=\[\]{};':"\\|,.<>\/?]/g;
+            return str.replace(specialCharsRegex, "");
+        }                    
+        function set_Yoil(bdate){
+            var intWeek=new Date(bdate).getDay();	
+            var strWeek;
+            switch(intWeek){
+                case 0:
+                    strWeek='일요일';
+                    break;
+                case 1:
+                    strWeek='월요일';
+                    break;
+                case 2:
+                    strWeek='화요일';
+                    break;
+                case 3:
+                    strWeek='수요일';
+                    break;
+                case 4:
+                    strWeek='목요일';
+                    break;
+                case 5:
+                    strWeek='금요일';
+                    break;
+                case 6:
+                    strWeek='토요일';
+                    break;		
+            }
+            $("#bedal_yoil").val(strWeek);
+            
+        }
+        var area1;
+        var area2;      
+        function autoAddress(a1){
+            area1=a1;
+            $("#readdress1").val('');
+            $("#readdress1").val(area1);                        
+        }	
+        function autoAddress2(a2){
+            area2=a2;            				
+            $("#readdress1").val(area1+' '+area2);             
+        }
+        function show_div_bedalArea(a1,a2){                                   
+            var params = {'area1':a1,'area2':a2};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/area_shoplist.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {                    
+                    $.each(data, function(index, entry){
+                         $('#list_shop').append("<tr><td scope='row'><input type='radio' name='chkShop' value='"+entry['shopid']+"§"+entry['shopname']+"' onclick='set_bedalshop(this.value);'></td><td colspan='2'>"+entry['shopname']+"</td><td>"+entry['g_area2']+"<td></tr>");                                                       
+                    });                    
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }
+        function set_bedalshop(shopInfo){
+            var arr_shopInfo=shopInfo.split("§");
+            var shopID=arr_shopInfo[0];
+            var shopName=arr_shopInfo[1];            
+            $("#bedal_id").val(shopID);
+            $("#bedal_shop").val(shopName);
+            $("#div_bedalArea").hide();             
+        }
+        function prdprice(type){ 
+            var send_money=0;
+            var option_money=0;
+            if(type=='1'){
+                send_money=$("#m1 option:selected").val();
+                $("#send_money").val(send_money);
+                option_money=$("#option_money").val();
+            }else if(type=='2'){
+                option_money=$("#m2 option:selected").val();
+                $("#option_money").val(option_money);
+                send_money=$("#send_money").val();
+            }                        
+            tot_sum();            
+        }
+        function tot_sum(){
+            var send_money=0;
+            var option_money=0;
+            send_money=$("#send_money").val()?$("#send_money").val():0;
+            option_money=$("#option_money").val()?$("#option_money").val():0;
+            var sumT=parseInt(send_money)+parseInt(option_money);
+            $("#sumT").val(sumT);
+            var sobiza=(parseInt(send_money)*1.25)+parseInt(option_money);
+            $("#sobiza").val(sobiza);
+        }
+        function comma(str){
+            str = String(str);
+            return str.replace(/(\d)(?=(?:\d{3})+(?!\d))/g, '$1,');
+        }
+        function uncomma(str){
+            str = String(str);
+            return str.replace(/[^\d]+/g, '');
+        }
+        function numberComma(_number){
+            //onKeyUp="this.value=numberComma(this.value);"
+            while(_number.indexOf(",") > 0)
+                _number = _number.replace(",", "");
+            if (isNaN(_number))
+                return;
+            var _regExp = new RegExp("(-?[0-9]+)([0-9]{3})");
+            while (_regExp.test(_number)) {
+                _number = _number.replace(_regExp, "$1,$2");
+            }
+        }
+	    function reg_form(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");
+            var mgrade=localStorage.getItem("mgrade");
+            var msingu=localStorage.getItem("msingu");
+
+            var otype=$("input:radio[name=otype]:checked").val();                                                   //
+            var product_type=$("#product_type option:selected").val();
+            var product=$("#product").val();
+            if(product_type==''){
+                alert('상품구분을 선택하여 주십시요.');
+                return;
+            }
+            if(product==''){
+                alert('상품명을 입력하여 주십시요.');
+                return;            
+            }
+            var send_money=$("#send_money").val();            
+            var option_product=$("#option_product").val();
+            var option_money=$("#option_money").val();
+            var sumT=$("#sumT").val();
+            var sobiza=$("#sobiza").val();
+            if(send_money==''){
+                alert('송금가를 입력하여 주십시요.');
+                return;            
+            }
+            if(msingu=='undefined'){
+                 msingu='';
+            }
+            console.log(mid+"/"+mname+"/"+mgrade+"/"+msingu+"/"+otype+"/"+product_type+"/"+product+"/"+send_money+"/"+option_product+"/"+option_money+"/"+sumT+"/"+sobiza); 
+            //KN123/케이넷(관리자테스트)/7/undefined/02/CWE/축하3단화환1호/60000/추가배송비/10000/70000/85000  
+            var shopcall=$("input:checkbox[id='shopcall']").val();
+            var bedal_date=$("input:radio[name=bedal_date]:checked").val();
+            var bedal_info=$("#bedal_info").val();
+            var bedal_yoil=$("#bedal_yoil").val();
+            var bedal_moaf;
+            var bedal_hour=$("#bedal_hour option:selected").val();
+            var bedal_minute=$("#bedal_minute option:selected").val();
+            if(parseInt(bedal_hour) < 12){
+                bedal_moaf='오전';
+            }else{
+                bedal_moaf='오후';
+            }            
+            var atime1=$("#atime1 option:selected").val();
+            var atime2=$("#atime2 option:selected").val();            
+            var bedal_a1=$("#bedal_a1 option:selected").val();
+            var bedal_a2=$("#bedal_a2 option:selected").val();  
+            if(bedal_a1=='' || bedal_a2==''){
+                alert('배달지역을 선택하여 주십시요.');
+                return;            
+            }                
+            console.log(shopcall+"/"+bedal_date+"/"+bedal_info+"/"+bedal_yoil+"/"+bedal_moaf+"/"+bedal_hour+"/"+bedal_minute+"/"+atime1+"/"+atime2+"/"+bedal_a1+"/"+bedal_a2);
+            //1/dday/2025-07-19/토요일/오전/12/30/13/00/대전광역시/유성구            
+            var bedal_shop=$("#bedal_shop").val();
+            var bedal_id=$("#bedal_id").val();
+            var readdress1=$("#readdress1").val();
+            var readdress2=$("#readdress2").val();
+            var re_name=$("#re_name").val();
+            var rephone1=$("#rephone1").val();
+            var rephone2=$("#rephone2").val();
+            var ribbon1=$("#ribbon1").val();
+            var ribbon2=$("#ribbon2").val();
+            var card=$("#card").val();
+            var ask=$("#ask").val();
+            var bigo=$("#bigo").val();
+            var jname=$("#jname").val();
+            var pphoto=$("input:checkbox[id='pphoto']").val();
+            //var jumun_name=$("#jumun_name").val();
+            //var jumun_phone=$("#jumun_phone").val();
+            var bankowner=$("#bankowner").val(); 
+            if(readdress1=='' || readdress2==''){
+                alert('배달주소를 입력하여 주십시요.');
+                return;
+            }
+            if(ribbon1==''){
+                alert('리본문구(우측)를 입력하여 주십시요.');
+                return;
+            }
+            if(ribbon2==''){
+                alert('리본문구(좌측)를 입력하여 주십시요.');
+                return;
+            }                   
+            //console.log(bedal_shop+"/"+bedal_id+"/"+readdress1+"/"+readdress2+"/"+re_name+"/"+rephone1+"/"+rephone2+"/"+ribbon1+"/"+ribbon2+"/"+card+"/"+ask+"/"+bigo+"/"+jname+"/"+pphoto+"/"+jumun_name+"/"+jumun_phone+"/"+bankowner);   
+            //케이넷/test2/대전광역시 유성구/1111/홍길동/042-1111-1111/010-1111-1111/祝華婚/이지플라워 테스트/결혼을 축하하며 서로 존중하고 더 많은 사랑 나누는 부부 되시기 바랍니다./배달화원요청사항테스트/본부참고사항테스트/010-3333-3333/1/김길동/010-2222-2222/         
+            var params = {'mid':mid,'mname':mname,'mgrade':mgrade,'msingu':msingu,'otype':otype,'product_type':product_type,'product':product,'send_money':send_money,'option_product':option_product,'option_money':option_money,'sumT':sumT,'sobiza':sobiza,'shopcall':shopcall,'bedal_date':bedal_date,'bedal_info':bedal_info,'bedal_yoil':bedal_yoil,'bedal_moaf':bedal_moaf,'bedal_hour':bedal_hour,'bedal_minute':bedal_minute,'atime1':atime1,'atime2':atime2,'bedal_a1':bedal_a1,'bedal_a2':bedal_a2,'bedal_shop':bedal_shop,'bedal_id':bedal_id,'readdress1':readdress1,'readdress2':readdress2,'re_name':re_name,'rephone1':rephone1,'rephone2':rephone2,'ribbon1':ribbon1,'ribbon2':ribbon2,'card':card,'ask':ask,'bigo':bigo,'jname':jname,'pphoto':pphoto,'bankowner':bankowner};
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/order_write.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {
+                    //console.log(data);        
+                    if(data['complete']=='1'){
+                        if(data['msg']!=''){
+                            alert('발주 되었습니다.\n\n'+data['msg']);
+                        }else{
+                            alert('발주 되었습니다.');
+                        }              
+                        var order_code=data['order_code'];
+                        if(order_code!=''){
+                            send_fax(order_code);
+                        }                        
+                        //location.href='baljoo.html';
+                    }else{
+                        if(data['err_msg']!=''){
+                            alert('발주에 실패하였습니다.\n\n'+data['err_msg']);                        
+                        }else{
+                            alert('발주에 실패하였습니다.');                        
+                        }
+                        location.href='order.html';
+                    }                     
+                },
+                error: function (xhr, ajaxOptions, thrownError) { 
+                    alert('서버와의 통신이 원활하지 않습니다1.\n네트워크 상태를 확인하여 주십시요.'); 
+                    //alert("Error: " + xhr.status + "\n" + /"Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);              
+                }
+            });                                 
+        }
+        //async function send_fax(order_code) {
+        function send_fax(order_code){            
+            var params = {'order_code':order_code};              
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/owrite.fax.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",            
+                success: function (data) { 
+                    if(data['complete']=='1'){
+                        //alert('발주 되었습니다.');
+                        //location.href='baljoo.html';
+                    }else{
+                        //alert('발주에 실패하였습니다.');   
+                        //location.href='order.html';
+                    }                               
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    //alert('서버와의 통신이 원활하지 않습니다2.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n Message: " + xhr.statusText + "\n Response: " + xhr.responseText + "\n" + thrownError);         
+                }
+            }); 
+            location.href='baljoo.html';
+            /*                      
+            try {
+                const response = await $.ajax({
+                   url: "https://easymember.co.kr/app/owrite.fax.phps",
+                   method: "POST",
+                   data: {'order_code':order_code},
+                });                
+                console.log("응답 결과:", response);
+            }catch (error) {
+                console.error("에러 발생:", error);
+            }
+            */
+            /*
+            $.ajax({
+                 url: "https://easymember.co.kr/app/owrite.fax.php",
+                 method: "POST",
+                 data: {'order_code':order_code}
+            });               
+            console.log("요청 전송 완료");
+            */
+        }
+    </script>    
+</body>
+</html>

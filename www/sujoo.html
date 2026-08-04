@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+	<meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        
+			<!--<? include "topmenu.html"; ?>//-->
+			<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->            
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+				<!-- 내용시작 -->
+				<div class="col-sm-12 col-xl-6">
+					<h6 class="mb-4">수주현황</h6>
+				</div>
+					<div class="row mb-3">						
+						<div class="col-sm-10">
+						    <select class="form-select mb-3" aria-label="Default select example" id="kot">
+								<option value='' selected>배달일순</option>
+								<option value="1">발주일순</option>
+								<option value="2">인수인</option>	
+								<option value="3">디카</option>
+							</select>
+							<select class="form-select mb-3" aria-label="Default select example" id="kym">									
+							</select>
+							<select class="form-select mb-3" aria-label="Default select example" id="kf">
+								<option selected value="jumun_shop">주문화원</option>
+								<option value="readdress">배달장소</option>
+								<option value="ribbon2">리본문구(좌측)</option>								
+							</select>							
+						</div>
+						<div class="col-sm-10">
+						   <input type='text' name='kw' id="kw">	
+						   <button type="button" id="btnSearch" class="btn btn-primary">검색</button>
+						</div>
+					</div>
+					<hr>
+				    <div id="div_sujooList" style="display:block;">
+				      <div class="col-sm-12 col-xl-6">
+                        <div id="div_sujoo">						  
+						</div>
+					  </div>					  					                          
+					</div>										
+				</div>
+				<button id="btnMore" class="ui-bar-i" style="width:100%;">더보기</button>
+                <!--내용끝-->                
+            </div>
+			<!--<? include "bottom.html"; ?>//-->
+			<!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+	 <input type="hidden" name="page" id="page">
+    </div>	   
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+	<script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>
+	<script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname"); 
+			var page;
+			var kot='';
+			var kym='';
+			var kf='';
+			var kw='';
+			var now = new Date();			
+			var curYear = now.getFullYear();
+			var curMon = now.getMonth();			//zero-base
+			//var curYear = 2025;
+			//var curMon = 11;
+			var curYM=curYear+('0' + (curMon + 1)).slice(-2);                         
+			//console.log(curYear+'/'+curMon+'/'+curYM);
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+			page=$('#page').val();    
+            if(page==''){
+                page=1;  
+            } 
+			$('#btnMore').click(function(){
+                page=page+1;           
+                $('#page').val(page);
+                setSujooList(mid,page,kot,curYM,kf,kw);
+            });			
+			$("#btnSearch").click(function(){ 
+				kot=$("#kot option:selected").val();   //정렬:배달일순,1발주일순,2인수인,디카 				
+				kym=$("#kym option:selected").val();   //년월
+				kf=$("#kf option:selected").val();     //검색조건:1발주회원,2배달장소
+				kw=$("#kw").val();                     //검색어
+				setSujooList(mid,page,kot,kym,kf,kw);
+			});
+			/*									
+            $("#btnDica").click(function(){
+				$("#div_dica").toggle();			
+			});
+			$("#btnInfo").click(function(){
+				$("#div_info").toggle();				
+			});
+			*/
+			setSearchYYMM(curYear,curMon,curYM);
+			setSujooList(mid,page,kot,curYM,kf,kw);
+		});
+		function setSearchYYMM(curYear,curMon,curYM){				
+			var lastY = curYear - 1;
+			var lastM = curMon - 1;
+			var yyyymm;
+			var yyyy_mm;
+			var selected="selected";
+			for (var y = lastY; y <= curYear; y++) {
+			  var sMon = (y === lastY) ? lastM + 1 : 0;   // 시작 월 조정
+			  var eMon = (y === curYear) ? curMon : 11;  // 종료 월 조정
+              for (var m = sMon; m <= eMon; m++) {
+				var mm=('0' + (m + 1)).slice(-2);
+					//console.log(y+mm);
+					yyyymm=y+mm;
+					yyyy_mm=y+'-'+mm;					
+					if(yyyymm==curYM){
+						$("#kym").append("<option value='"+yyyymm+"' selected>"+yyyy_mm+"</option>")
+					}else{
+						$("#kym").append("<option value='"+yyyymm+"'>"+yyyy_mm+"</option>");
+					}				
+			  }
+            }
+			if(('0' + (m + 1)).slice(-2)==13){
+				var add_yyyymm=(curYear+1)+'01';
+				var add_yyyy_mm=(curYear+1)+'-'+'01';
+			}else{
+				var add_yyyymm=curYear+('0' + (m + 1)).slice(-2);
+				var add_yyyy_mm=curYear+'-'+('0' + (m + 1)).slice(-2);
+			}
+			$("#kym").append("<option value='"+add_yyyymm+"'>"+add_yyyy_mm+"</option>");            
+			
+		}
+        function showSignner(order_code){			
+			$("#div_"+order_code).toggle();
+		}
+		function setSignner(order_code){			
+			var signner=$("#signner_"+order_code).val();			
+            var params = {'order_code':order_code,'signner':signner};			 
+			//console.log(order_code+"/"+signner);   			
+			$.ajax({
+				type: 'POST',
+				url: "https://easymember.co.kr/app/setSignner.php",
+				data : params,
+				contentType: "Content-Type: application/javascript",
+				dataType: "jsonp",
+				jsonp : "callback",        
+				success: function (data) {            					 
+					if(data[0]["result"]=='0'){
+						alert('입력되지 않았습니다.');
+						$("#div_"+order_code).hide();						                                   
+					}else{			
+						alert('인수인이 입력 되었습니다.');				
+						$("#span_"+order_code).text('인수인 : '+data[0]['signner']);						
+						$("#signner_"+order_code).val(data[0]['signner']);
+                        $("#div_"+order_code).hide();						
+					}                    
+				},
+				error: function (xhr, ajaxOptions, thrownError) {
+					alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+					//alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+				}
+			});			
+		}		
+		function setDica(order_code){
+            location.href='dica_sujoo.html?idx='+order_code;
+		}
+		function setInfo(order_code){
+			location.href='sujooInfo.html?idx='+order_code;
+		}
+		function setSujooList(mid,page,kot,kym,kf,kw){
+			//console.log(mid+'/'+page+'/'+kot+'/'+kym+'/'+kf+'/'+kw);
+			var send_money=0;
+			var option_money=0;
+			var sumT=0;
+			var title='';
+			var bedalType='';
+			var strState='';
+            var strDica='';
+			var params = {'mid':mid,'page':page,'kot':kot,'kym':kym,'kf':kf,'kw':kw};              
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/sujooList.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {                      
+                    $.each(data, function(index, entry){
+						send_money=parseInt(entry['send_money'])*0.0001;                                              
+						option_money=parseInt(entry['option_money'])*0.0001;
+						sumT=parseInt(entry['sumT'])*0.0001;
+						if(entry['option_money']!='0'){
+							title="<品>"+entry['product']+"(F"+send_money+") 옵션:"+entry['product_option']+"(F"+option_money+")=(F"+sumT+")";
+						}else{
+                            title="<品>"+entry['product']+"(F"+sumT+")" ; 
+						}
+						if(entry['bedal_date']=='now'){
+							bedalType="<span style='font-weight:bolder;'>즉시배달 </span>";
+						}else{
+							bedalType="<span style='font-weight:bolder;'>특정일배달 </span>";
+						}
+						//console.log(entry['signner']+"/"+entry['trans_info']+"/"+entry['photo_yn']);
+						if(entry['signner']!='팩스참조' && entry['signner']!=''){
+							strState="<span style='color:blue;'>배송완료</span>";                      
+						}else{
+							strState="<span style='color:blue;'>"+entry['trans_info']+"</span>";
+						}
+						if(entry['photo_yn']=='1'){
+							strDica=" / <span style='color:blue;'>디카요청</span>";
+						}else{
+							strDica="";
+						}						
+                        $('#div_sujoo').append("<div class='bg-light rounded h-100'><h6 class='mb-4'>"+title+"</h6><div class='alert alert-danger' role='alert'><ul style='font-size:10pt;'><li>발주화원 : "+entry['jumun_shop']+"</li><li>배송장소 : "+entry['readdress']+"</li><li>배송시간 :"+bedalType+" <span style='color:red'>"+entry['bedal_year']+"년 "+entry['bedal_mon']+"월 "+entry['bedal_day']+"일 "+entry['bedal_yoil']+" "+entry['bedal_moaf']+" [ "+entry['bedal_hour']+"시 "+entry['bedal_minute']+"분 ] 행사시간 : "+entry['atime1']+"시 "+entry['atime2']+"분</span></li><li>처리상태 : "+strState+"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id='span_"+entry['order_code']+"' style='background:red; color:#fff; padding:3px 5px 3px 5px; font-size:9pt; border-radius:3px;' onclick='showSignner(`"+entry['order_code']+"`);'>인수인 : "+entry['signner']+"</span></li></ul></div><div class='alert alert-danger' id='div_"+entry['order_code']+"' style='display:none;'><div style='float:left;width:60%;'><input type='text' class='form-control' id='signner_"+entry['order_code']+"' value='"+entry['signner']+"'></div><div>&nbsp;&nbsp;<button class='btn btn-primary' id='btn_"+entry['order_code']+"' onclick='setSignner(`"+entry['order_code']+"`);'>인수인 입력</button></div></div><div class='m-n2' style='text-align:center;'><button  type='button' class='btn btn-primary m-2' onclick='setDica(`"+entry['order_code']+"`);'><i class='fa fa-camera me-2'></i>디카관리</button><button type='button' class='btn btn-outline-primary m-2' onclick='setInfo(`"+entry['order_code']+"`);'><i class='fas fa-sticky-note me-2'></i>수주정보</button></div></div><hr>");					
+                    });	
+					/*
+						  
+					*/				                                        
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });		    	
+		}		
+	</script>    
+</body>
+</html>  

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="kr.co.easymember" version="1.0.1" android-versionCode="10003" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>이지멤버</name>
+    <description>EasyMember</description>
+    <author email="easyplatform@naver.com" href="https://easyflower.co.kr">
+        EasyFlower Dev
+    </author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+    <allow-intent href="sms:*" />
+    <allow-intent href="mailto:*" />
+    <allow-intent href="geo:*" />
+    <access origin="*" />
+    <allow-intent href="*" />
+    <allow-navigation href="*" />
+    <icon src="res/icon.png" />     
+    <platform name="android">
+        <allow-intent href="market:*" />  
+        <preference name="android-targetSdkVersion" value="36" />
+        <preference name="android-compileSdkVersion" value="36" />  
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/splash.png" />                                  
+    </platform>
+    <platform name="ios">
+        <allow-intent href="itms:*" />
+        <allow-intent href="itms-apps:*" />
+    </platform>   
+</widget>

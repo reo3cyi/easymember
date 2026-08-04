@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        
+			<!--<? include "topmenu.html"; ?>//-->
+			<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		    <!-------------------------------------------------------------------------->            
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <!-- 내용시작 -->
+                    <div class="col-sm-12 col-xl-6">
+                        <div style="float:left;"><h6 class="mb-4">주문서 상세정보</h6></div>
+                        <div style="text-align:right;"><button type="button" class="btn btn-primary" onclick="location.href='sujoo.html';">목록으로</button></div>
+                    </div>									
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-100">
+                        <div id="div_info" class="bg-light rounded h-100 p-4"></div>                                
+                        </div>
+                    </div>					  				
+                    <!--내용끝-->
+                </div>                
+            </div>
+			<!--<? include "bottom.html"; ?>//-->
+			<!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+    </div>   
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>
+	<script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");
+            var idx; 			
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+            var address = unescape(location.href);                
+            if(address.indexOf("idx", 0) != -1) {
+                idx = address.substring(address.indexOf("idx", 0) + 4);
+            } else {
+                idx = "0";
+            }
+            setInfo(mid,idx);										
+            //console.log(idx);
+        });
+        function setInfo(mid,idx){
+            var send_money=0;
+            var option_money=0;
+            var sumT=0;
+            var strPrice;
+            var baljoo_date;
+            var input_date;
+            var jumunName;
+            var bedalType='';
+            var strState='';
+            var strDica='';
+            var params = {'mid':mid,'idx':idx};  
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/info_view_sujoo.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {                     
+                    send_money=parseInt(data['send_money'])*0.0001;                                              
+                    option_money=parseInt(data['option_money'])*0.0001;
+                    sumT=parseInt(data['sumT'])*0.0001;
+                    if(data['option_money']!='0'){
+                        strPrice=comma(data['send_money'])+"(F"+send_money+") + 옵션:"+data['product_option']+"(F"+option_money+")=F"+sumT+"";
+                    }else{
+                        strPrice=comma(data['send_money'])+"(F"+sumT+")" ; 
+                    }  
+                    input_date=data['input_day'].substr(0,10);
+                    baljoo_date=data['baljoo_date'].substr(0,10);
+                    jumunName=data['jumunName']+' '+data['jumunPhone'];
+                    if(data['bedal_date']=='now'){
+                        bedalType="<span style='color:red;'>즉시배달 </span>";
+                    }else{
+                        bedalType="<span style='color:red;'>특정일배달 </span>";
+                    }
+                    //console.log(data['signner']+"/"+data['trans_info']+"/"+data['photo_yn']);                    
+                    if(data['signner']!='팩스참조' && data['signner']!=''){
+                        strState="<span style='color:blue;'>배송완료</span>";                      
+                    }else{
+                        strState="<span style='color:blue;'>"+data['trans_info']+"</span>";
+                    }
+                    if(data['photo_yn']=='1'){
+                        strDica=" / <span style='color:blue;'>디카요청</span>";
+                    }else{
+                        strDica="";
+                    }                    
+                    $("#div_info").html("<h6 class='mb-4'>주문코드 : "+data['order_code']+"</h6><br><dl class='row mb-0'><hr><dd class='col-sm-8'><dl class='row'><dt class='col-sm-4'>"+strState+""+strDica+"</dt></dl><dd class='col-sm-8'><dl class='row'><dt class='col-sm-4'>주문화원명</dt><dd class='col-sm-8'><i class='fa fa-home me-2'></i><a href='member_info.html?id="+data['jumun_id']+"'><u>"+data['jumun_shop']+"</u></a></dd></dl><dl class='row'><dt class='col-sm-4'>지역</dt><dd class='col-sm-8'>"+data['jumun_a1']+" / "+data['jumun_a2']+"</dd></dl><dl class='row'><dt class='col-sm-4'>연락처</dt><dd class='col-sm-8'>"+data['jumun_phone']+"</dd></dl><dl class='row'><dt class='col-sm-4'>핸드폰</dt><dd class='col-sm-8'>"+data['jumun_handphone']+"</dd></dl><dl class='row'></dl></dd><hr><dt class='col-sm-4'>상품가</dt><dd class='col-sm-8'>"+strPrice+"</dd><dt class='col-sm-4'>상품명</dt><dd class='col-sm-8'>"+data['product']+"</dd><dt class='col-sm-4 text-truncate'>주문일</dt><dd class='col-sm-8'>"+input_date+" "+data['input_time']+"</dd> <dt class='col-sm-4 text-truncate'>발주일</dt><dd class='col-sm-8'>"+baljoo_date+" "+data['baljoo_time']+"</dd><dt class='col-sm-4 text-truncate'>배달일</dt><dd class='col-sm-8'>"+bedalType+""+data['bedal_year']+"년 "+data['bedal_mon']+"월 "+data['bedal_day']+"일 "+data['bedal_yoil']+" "+data['bedal_moaf']+" [ "+data['bedal_hour']+"시 "+data['bedal_minute']+"분 ] 행사시간 : "+data['atime1']+"시 "+data['atime2']+"분</dd><dt class='col-sm-4 text-truncate'>배달장소</dt><dd class='col-sm-8'>연락처 및 휴대폰 : <b>"+data['rephone1']+" "+data['rephone2']+"</b><br>"+data['readdress']+"</dd><dt class='col-sm-4 text-truncate'>카드메세지</dt><dd class='col-sm-8'>"+data['card']+"</dd><dt class='col-sm-4 text-truncate'>리본메세지(우측)</dt><dd class='col-sm-8' style='color:blue'>"+data['ribbon1']+"</dd><dt class='col-sm-4 text-truncate'>리본메세지(좌측)</dt><dd class='col-sm-8' style='color:blue'>"+data['ribbon2']+"</dd><dt class='col-sm-4 text-truncate'>당부사항</dt><dd class='col-sm-8'>"+data['ask']+"</dd><dt class='col-sm-4 text-truncate'>인수자</dt><dd class='col-sm-8'>"+data['signner']+"</dd><dt class='col-sm-4 text-truncate'>주문자</dt><dd class='col-sm-8'>"+jumunName+"</dd></dl>");                             
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }
+        function comma(str){
+            str = String(str);
+            return str.replace(/(\d)(?=(?:\d{3})+(?!\d))/g, '$1,');
+        }
+        function uncomma(str){
+            str = String(str);
+            return str.replace(/[^\d]+/g, '');
+        }
+        function numberComma(_number){
+            //onKeyUp="this.value=numberComma(this.value);"
+            while(_number.indexOf(",") > 0)
+                _number = _number.replace(",", "");
+            if (isNaN(_number))
+                return;
+            var _regExp = new RegExp("(-?[0-9]+)([0-9]{3})");
+            while (_regExp.test(_number)) {
+                _number = _number.replace(_regExp, "$1,$2");
+            }
+        }
+	    		
+	</script>    
+</body>
+</html>
+		<!-------------------------------------------------------------------------->
+
+
+  

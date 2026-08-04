@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .image-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .image-popup.active {
+            display: flex;
+        }
+        .popup-inner {
+            position: relative;
+        }
+        .popup-image {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .close-popup {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>    
+</head>
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        
+			<!--<? include "topmenu.html"; ?>//-->
+			<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->           
+            <div class="container-fluid pt-4 px-4">                
+                <div class="row g-4">
+				<!-- 내용시작 -->  
+                    <div class="image-popup">
+                      <div class="popup-inner">
+                        <img src="" class="popup-image">
+                        <button class="close-popup">닫기</button>
+                      </div>
+                    </div>                  
+                    <!--회원정보-->
+                    <!---->
+                    <div style="height: 15px;">
+                        <h6 class="mb-4">회원 정보</h6>                        
+                    </div>
+					<div class="bg-light rounded h-100 p-4">                        
+                        <h6 class="mb-4">상호명 : <i class="fa fa-home me-2"></i><span id="shopname"></span></h6>                                   
+                        <dl class="row mb-0">                            
+                            <hr>
+                            <dd class="col-sm-8">                                													    
+                                <dl class="row">
+                                    <dt class="col-sm-4">주소</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" id="address1" placeholder="주소">
+                                        <input type="text" class="form-control" id="address2" placeholder="상세주소">
+                                    </dd>
+                                </dl>
+                                <dl class="row">
+                                    <dt class="col-sm-4">대표자</dt>
+                                    <dd class="col-sm-8"><input type="text" class="form-control" id="ownername"></dd>
+                                </dl>
+                                <dl class="row">
+                                    <dt class="col-sm-4">연락처</dt>
+                                    <dd class="col-sm-8"><input type="text" class="form-control" id="phone"></dd>
+                                </dl>
+                                <dl class="row">
+                                    <dt class="col-sm-4">무료전화</dt>
+                                    <dd class="col-sm-8"><input type="text" class="form-control" id="freephone"></dd>
+                                </dl>
+                                <dl class="row">
+                                    <dt class="col-sm-4">핸드폰</dt>
+                                    <dd class="col-sm-8"><input type="text" class="form-control" id="handphone"></dd>
+                                </dl>
+                                <dl class="row">
+                                    <dt class="col-sm-4">팩스</dt>
+                                    <dd class="col-sm-8"><input type="text" class="form-control" id="fax"></dd>
+                                </dl>
+                            </dd>
+                            <hr>
+                            <h6 class="mb-4"><i class="fas fa-user-alt"></i></span> 회원사진</h6>									
+                            <dd class="col-sm-8">
+                              <span id="image"></span>
+                              <span id="image1"></span>
+                            </dd>
+                            <hr>
+                            <h6 class="mb-4"> 최근배달사진</h6>
+                            <dd class="col-sm-8">
+                              <span id="imgName1"></span>
+                              <span id="imgName2"></span>
+                              <span id="imgName3"></span>
+                            </dd>
+                            <hr>                         
+                            <h6 class="mb-4"> 취급품목</h6>   
+                            <!--dd class="col-sm-8"></dd>                                                                                       
+                            <dt class="col-sm-8 text-truncate">최소발주가 : 
+                                <input class="form-check-input" type='radio' name="F_baljoo" value="F5">F5&nbsp;&nbsp;
+                                <input class="form-check-input" type='radio' name="F_baljoo" value="F6">F6&nbsp;&nbsp;
+                                <input class="form-check-input" type='radio' name="F_baljoo" value="F7">F7&nbsp;&nbsp;
+                                <input class="form-check-input" type='radio' name="F_baljoo" value="F8">F8&nbsp;&nbsp;
+                                <input class="form-check-input" type='radio' name="F_baljoo" value="X">X(미취급)
+                            </dt-->
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">근조화환 :</div>
+                                <div>
+                                    <select class="form-select mb-3" aria-label="Default select example" style="width:60%;" id="M_baljoo1">
+                                       <option value="50%">50%</option>
+                                       <option value="60%">60%</option>
+                                       <option value="70%">70%</option>                                  
+                                       <option value="80%">80%</option>
+                                       <option value="미취급">미취급</option>
+                                    </select>
+                                </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">축하화환 :</div> 
+                                <div>
+                                    <select class="form-select mb-3" aria-label="Default select example" style="width:60%;" id="M_baljoo2">
+                                       <option value="50%">50%</option>
+                                       <option value="60%">60%</option>
+                                       <option value="70%">70%</option>                                  
+                                       <option value="80%">80%</option>
+                                       <option value="미취급">미취급</option>
+                                    </select>
+                                </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">꽃바구니 :</div>
+                               <div>
+                                  <input class="form-check-input" type="radio" name="M_baljoo3" value="취급">취급&nbsp;&nbsp;&nbsp;&nbsp;
+                                  <input class="form-check-input" type="radio" name="M_baljoo3" value="미취급">미취급                                
+                               </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">동양란 :</div>
+                                <div>
+                                  <input class="form-check-input" type="radio" name="M_baljoo4" value="취급">취급&nbsp;&nbsp;&nbsp;&nbsp;
+                                  <input class="form-check-input" type="radio" name="M_baljoo4" value="미취급">미취급                                  
+                                </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">서양란 :</div> 
+                                <div>
+                                   <input class="form-check-input" type="radio" name="M_baljoo5" value="취급">취급&nbsp;&nbsp;&nbsp;&nbsp;
+                                   <input class="form-check-input" type="radio" name="M_baljoo5" value="미취급">미취급                                 
+                                </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">관엽 :</div>
+                                <div>
+                                   <input class="form-check-input" type="radio" name="M_baljoo6" value="취급">취급&nbsp;&nbsp;&nbsp;&nbsp;
+                                   <input class="form-check-input" type="radio" name="M_baljoo6" value="미취급">미취급                                 
+                                </div>
+                            </dt>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-8 text-truncate"><div style="width:25%;float:left;">쌀 :</div>
+                                <div>
+                                   <input class="form-check-input" type="radio" name="M_baljoo7" value="취급">취급&nbsp;&nbsp;&nbsp;&nbsp;
+                                   <input class="form-check-input" type="radio" name="M_baljoo7" value="미취급">미취급                                 
+                                </div>
+                            </dt>
+                            <!------------------------------------------------------------------------------------>
+                            <hr>
+                            <h6 class="mb-4"> 영업설정</h6>	                            								
+                            <dd class="col-sm-8">
+                                <dl class="row">
+                                    <dt class="col-sm-4">영업상태</dt>
+                                    <dd class="col-sm-8">
+                                        <select class="form-select mb-3" aria-label="Default select example" name="state" id="state">
+                                           <option value="">영업중</option>
+                                           <option value="1">부재중</option>
+                                           <option value="2">일일휴업</option>
+                                           <option value="3">장기휴업</option>
+                                        </select>
+                                    </dd>
+                                    <dt class="col-sm-4">날짜선택</dt>
+                                    <dd class="col-sm-8">
+                                        <input type='text' name="sDate" id="sDate" class="startDate" size='10' readonly style="display:none;"> ~
+                                        <input type='text' name="eDate" id="eDate" class="startDate" size='10' readonly style="display:none;">
+                                    </dd>
+                                    <dt class="col-sm-4">사유(간단히)</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" name="cause" id="cause">
+                                    </dd>
+                                </dl>
+                            </dd>
+                            ※ 장시간 화원을 비울때는 반드시 부재중으로 설정해주시고 (일일,장기)휴업시 휴업날짜를 미리 예약해주세요!
+                            <hr>                           
+                            <h6 class="mb-4"> 화원근무시간설정(배달가능시간)</h6>									
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-4">평일</dt>
+                            <dd class="col-sm-8">                           
+                                <div style="width:20%;padding-bottom:10px;"><input class="form-check-input" type="radio" name="DD" id="DD_C" value="C">휴업</div>
+                                <div style="width:20%;float:left;">
+                                    <input class="form-check-input" type="radio" name="DD" id="DD_O" value="O" checked>영업&nbsp;&nbsp;
+                                </div>
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="dsTime" id="dsTime">
+                                    <option value="">오전</option>
+                                    <option value="5">5시</option>
+                                    <option value="6">6시</option>
+                                    <option value="7">7시</option>
+                                    <option value="8">8시</option>
+                                    <option value="9" selected>9시</option>
+                                    <option value="10">10시</option>
+                                    <option value="11">11시</option>                                    
+                                  </select>
+                                </div>            
+                                <div style="width:5%;float:left;">&nbsp;~</div>                    
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="deTime" id="deTime">
+                                    <option value="">오후</option>
+                                    <option value="14">14시</option>
+                                    <option value="15">15시</option>
+                                    <option value="16">16시</option>
+                                    <option value="17">17시</option>
+                                    <option value="18" selected>18시</option>
+                                    <option value="19">19시</option>
+                                    <option value="20">20시</option>
+                                    <option value="21">21시</option>
+                                    <option value="22">22시</option>
+                                    <option value="23">23시</option>
+                                  </select>  
+                                </div>                                 
+                            </dd>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-4">토요일</dt>
+                            <dd class="col-sm-8">                             
+                                <div style="width:20%;padding-bottom:10px;"><input class="form-check-input" type="radio" name="SD" id="SD_C" value="C">휴업</div>
+                                <div style="width:20%;float:left;">
+                                    <input class="form-check-input" type="radio" name="SD" id="SD_O" value="O" checked>영업&nbsp;&nbsp;
+                                </div>
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="sdSTime" id="sdSTime">
+                                    <option value="">오전</option>
+                                    <option value="5">5시</option>
+                                    <option value="6">6시</option>
+                                    <option value="7">7시</option>
+                                    <option value="8">8시</option>
+                                    <option value="9" selected>9시</option>
+                                    <option value="10">10시</option>
+                                    <option value="11">11시</option>                                    
+                                  </select>
+                                </div>            
+                                <div style="width:5%;float:left;">&nbsp;~</div>                    
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="sdETime" id="sdETime">
+                                    <option value="">오후</option>
+                                    <option value="14">14시</option>
+                                    <option value="15">15시</option>
+                                    <option value="16">16시</option>
+                                    <option value="17">17시</option>
+                                    <option value="18" selected>18시</option>
+                                    <option value="19">19시</option>
+                                    <option value="20">20시</option>
+                                    <option value="21">21시</option>
+                                    <option value="22">22시</option>
+                                    <option value="23">23시</option>
+                                  </select>  
+                                </div>                                 
+                            </dd>
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-4">일요일</dt>
+                            <dd class="col-sm-8">                            
+                                <div style="width:20%;padding-bottom:10px;"><input class="form-check-input" type="radio" name="SU" id="SU_C" value="C">휴업</div>
+                                <div style="width:20%;float:left;">
+                                    <input class="form-check-input" type="radio" name="SU" id="SU_O" value="O" checked>영업&nbsp;&nbsp;
+                                </div>
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="suSTime" id="suSTime">
+                                    <option value="">오전</option>
+                                    <option value="5">5시</option>
+                                    <option value="6">6시</option>
+                                    <option value="7">7시</option>
+                                    <option value="8">8시</option>
+                                    <option value="9" selected>9시</option>
+                                    <option value="10">10시</option>
+                                    <option value="11">11시</option>                                    
+                                  </select>
+                                </div>            
+                                <div style="width:5%;float:left;">&nbsp;~</div>                    
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="suETime" id="suETime">
+                                    <option value="">오후</option>
+                                    <option value="14">14시</option>
+                                    <option value="15">15시</option>
+                                    <option value="16">16시</option>
+                                    <option value="17">17시</option>
+                                    <option value="18" selected>18시</option>
+                                    <option value="19">19시</option>
+                                    <option value="20">20시</option>
+                                    <option value="21">21시</option>
+                                    <option value="22">22시</option>
+                                    <option value="23">23시</option>
+                                  </select>  
+                                </div>                                 
+                            </dd>                            
+                            <dd class="col-sm-8"></dd>
+                            <dt class="col-sm-4">공휴일</dt>
+                            <dd class="col-sm-8">                            
+                                <div style="width:20%;padding-bottom:10px;"><input class="form-check-input" type="radio" name="HD" id="HD_C" value="C">휴업</div>
+                                <div style="width:20%;float:left;">
+                                    <input class="form-check-input" type="radio" name="HD" id="HD_O" value="O" checked>영업&nbsp;&nbsp;
+                                </div>
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="hdSTime" id="hdSTime">
+                                    <option value="">오전</option>
+                                    <option value="5">5시</option>
+                                    <option value="6">6시</option>
+                                    <option value="7">7시</option>
+                                    <option value="8">8시</option>
+                                    <option value="9" selected>9시</option>
+                                    <option value="10">10시</option>
+                                    <option value="11">11시</option>                                    
+                                  </select>
+                                </div>            
+                                <div style="width:5%;float:left;">&nbsp;~</div>                    
+                                <div style="width:25%;float:left;">
+                                  <select class="form-select mb-3" aria-label="Default select example" name="hdETime" id="hdETime">
+                                    <option value="">오후</option>
+                                    <option value="14">14시</option>
+                                    <option value="15">15시</option>
+                                    <option value="16">16시</option>
+                                    <option value="17">17시</option>
+                                    <option value="18" selected>18시</option>
+                                    <option value="19">19시</option>
+                                    <option value="20">20시</option>
+                                    <option value="21">21시</option>
+                                    <option value="22">22시</option>
+                                    <option value="23">23시</option>
+                                  </select>  
+                                </div>                                 
+                            </dd>
+                            <dd class="col-sm-8"></dd>
+                            <hr>                            
+                            <h6 class="mb-4"> 재고상태설정</h6>	                            								
+                            <dd class="col-sm-8">
+                               <dd class="col-sm-8"></dd>
+                               <dt class="col-sm-4">재고없음</dt>
+                               <dd class="col-sm-8">
+                                 <div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo1" id="baljoo1" value="n">근조 X</div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo2" id="baljoo2" value="n">축하 X</div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo3" id="baljoo3" value="n">바구니 X</div>
+                                </div>
+                                <div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo4" id="baljoo4" value="n">동양란 X</div>                                 
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo5" id="baljoo5" value="n">서양란 X</div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo6" id="baljoo6" value="n">관엽 X</div>
+                                </div>
+                                <div>
+                                  <div style="width:25%;float:left;"><input class="form-check-input" type="checkbox" name="baljoo7" id="baljoo7" value="n" checked>쌀 X</div>                                  
+                                 </div>
+                               </dd>
+                            </dd>                                                        
+                            <!------------------------------------------------------------------------------------>
+                            <dd class="col-sm-8"><input type='hidden' id='D_baljoo'></dd>                           
+                        </dl>
+                        <hr>
+                        <dl>
+                            <dd class="col-sm-8"><button class="btn btn-primary w-100 m-2" type="button" id="btnUpdate">정보수정</button></dd>
+                        </dl>
+                    </div>
+					<!--회원정보-->
+                    <!--내용끝-->
+                </div>
+            </div>
+			<!--<? include "bottom.html"; ?>//-->
+			<!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+    </div>   
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>  
+    <link rel="stylesheet" href="js/jquery-ui.min.css">
+    <script src="js/jquery-ui.min.js"></script>     
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");                          
+            var shopid;
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+            var address = unescape(location.href);                
+            if(address.indexOf("id", 0) != -1) {
+                shopid = address.substring(address.indexOf("id", 0) + 3);
+            } else {
+                shopid = "";
+            }                     
+            set_shopInfo(mid);
+            $("#btnUpdate").click(function(){
+                update_MemberInfo(mid); 
+            });   
+            $(".startDate").datepicker({
+                showOn : "focus",
+                buttonImage : "img/icon_calender.gif",
+                buttonImageOnly : true,
+                dateFormat : "yy-mm-dd",
+                prevText : "이전 달",
+                nextText : "다음 달",
+                monthNames : ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+                monthNamesShort : ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+                dayNames : ["일", "월", "화", "수", "목", "금", "토"],
+                dayNamesShort : ["일", "월", "화", "수", "목", "금", "토"],
+                dayNamesMin : ["일", "월", "화", "수", "목", "금", "토"],
+                showMonthAfterYear : true,
+                changeMonth : true,
+                changeYear : true,
+                yearSuffix : "년",
+                minDate: 0	
+            });            
+            $('#state').change(function(){
+                var state=$("#state option:selected").val(); 
+                //console.log(state);                                            
+                if(state=='2'){                    
+                    $("#sDate").show();                    
+                    $("#eDate").hide();
+                }else if(state=='3'){
+                    $("#sDate").show();
+                    $("#eDate").show();
+                }else{
+                    $("#sDate").hide();
+                    $("#eDate").hide();
+                }
+            });
+            $('input[name="DD"]').change(function(){
+                var value = $(this).val();
+                if(value=='C'){
+                    $("#dsTime").prop("selectedIndex", 0);
+                    $("#deTime").prop("selectedIndex", 0);
+                    $("#dsTime").hide();
+                    $("#deTime").hide();
+                }else{
+                    $("#dsTime").show();
+                    $("#deTime").show();
+                }
+            });  
+            $('input[name="SD"]').change(function(){
+                var value = $(this).val();
+                if(value=='C'){
+                    $("#sdSTime").prop("selectedIndex", 0);
+                    $("#sdETime").prop("selectedIndex", 0);
+                    $("#sdSTime").hide();
+                    $("#sdETime").hide();
+                }else{
+                    $("#sdSTime").show();
+                    $("#sdETime").show();
+                }
+            });
+            $('input[name="SU"]').change(function(){
+                var value = $(this).val();
+                if(value=='C'){
+                    $("#suSTime").prop("selectedIndex", 0);
+                    $("#suETime").prop("selectedIndex", 0);
+                    $("#suSTime").hide();
+                    $("#suETime").hide();
+                }else{
+                    $("#suSTime").show();
+                    $("#suETime").show();
+                }
+            }); 
+            $('input[name="HD"]').change(function(){
+                var value = $(this).val();
+                if(value=='C'){
+                    $("#hdSTime").prop("selectedIndex", 0);
+                    $("#hdETime").prop("selectedIndex", 0);
+                    $("#hdSTime").hide();
+                    $("#hdETime").hide();
+                }else{
+                    $("#hdSTime").show();
+                    $("#hdETime").show();
+                }
+            });              
+        });
+        function set_shopInfo(mid){            
+            var params = {'shopid':mid};              
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/shopInfo.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",            
+                success: function (data){                                       
+                    $("#shopname").text(data['shopname']);
+                    $("#ownername").val(data['ownername']);
+                    $("#address1").val(data['address1']);
+                    $("#address2").val(data['address2']);
+                    $("#phone").val(data['phone']); 
+                    $("#freephone").val(data['freephone']);
+                    $("#handphone").val(data['handphone']);
+                    $("#fax").val(data['fax']);                                             
+                    //console.log(data['image']+"/"+data['image1']+"/"+data['imgName'][0]+"/"+data['imgName'][1]+"/"+data['imgName'][2]);                    
+                    if(data['image']!=''){
+                        $("#image").html("<img class='zoomable-image' src='https://easymember.co.kr/easymembership/img/"+data['image']+"' width='70' hspace='5' style='max-width:50%;'>");
+                    }                    
+                    if(data['image1']!=''){
+                        $("#image1").html("<img class='zoomable-image' src='https://easymember.co.kr/easymembership/img/"+data['image1']+"' width='70' hspace='5' style='max-width:50%;'>");
+                    }               
+                    if(data['imgName'][0]!=''){
+                        $("#imgName1").html("<img class='zoomable-image' src='https://easymember.co.kr/manage_order/dica/"+data['fdid'][0]+"/"+data['imgName'][0]+"' hspace='5' style='max-width:28%;'>");
+                    }
+                    if(data['imgName'][1]!=''){
+                        $("#imgName2").html("<img class='zoomable-image' src='https://easymember.co.kr/manage_order/dica/"+data['fdid'][1]+"/"+data['imgName'][1]+"' hspace='5' style='max-width:28%;'>");
+                    }
+                    if(data['imgName'][2]!=''){                        
+                        $("#imgName3").html("<img class='zoomable-image' src='https://easymember.co.kr/manage_order/dica/"+data['fdid'][2]+"/"+data['imgName'][2]+"' hspace='5' style='max-width:28%;'>");
+                        
+                    }
+                    if(data['D_baljoo']=='Y'){
+                        $("#D_baljoo").val(data['D_baljoo']);
+                        //$("input:radio[name='F_baljoo'][value='"+data['F_baljoo']+"']").prop('checked',true);
+                        $("#M_baljoo1").val(data['M_baljoo1']).prop("selected", true);
+                        $("#M_baljoo2").val(data['M_baljoo2']).prop("selected", true);
+                        $("input:radio[name='M_baljoo3'][value='"+data['M_baljoo3']+"']").prop('checked',true);
+                        $("input:radio[name='M_baljoo4'][value='"+data['M_baljoo4']+"']").prop('checked',true);
+                        $("input:radio[name='M_baljoo5'][value='"+data['M_baljoo5']+"']").prop('checked',true);
+                        $("input:radio[name='M_baljoo6'][value='"+data['M_baljoo6']+"']").prop('checked',true);
+                        $("input:radio[name='M_baljoo7'][value='"+data['M_baljoo7']+"']").prop('checked',true);
+                    }
+                    ////////////////////////////////////////
+                    $('.zoomable-image').click(function() {
+                        var imageUrl = $(this).attr('src');
+                        $('.popup-image').attr('src', imageUrl);
+                        $('.image-popup').addClass('active');
+                        $('body').css('overflow-y', 'hidden');
+                    });
+                    $('.close-popup').click(function() {
+                        $('.image-popup').removeClass('active');
+                        $('body').css('overflow-y', 'auto');
+                    });
+                    ////////////////////////////////////////                     
+                    var strOC=data['strOC'];
+                    var Tmode=data['Tmode']; 
+                    var sDate=data['sDate']; 
+                    var eDate=data['eDate'];      
+                    var DD=data['DD'];
+                    var DsTime=data['DsTime'];
+                    var DeTime=data['DeTime'];
+                    var SD=data['SD'];
+                    var SDsTime=data['SDsTime'];
+                    var SDeTime=data['SDeTime'];
+                    var SU=data['SU'];
+                    var SUsTime=data['SUsTime'];
+                    var SUeTime=data['SUeTime'];
+                    var HD=data['HD'];
+                    var HDsTime=data['HDsTime'];
+                    var HDeTime=data['HDeTime'];
+                    var cause=data['cause'];
+                    var baljoo1=data['baljoo1'];
+                    var baljoo2=data['baljoo2'];
+                    var baljoo3=data['baljoo3'];
+                    var baljoo4=data['baljoo4'];
+                    var baljoo5=data['baljoo5'];
+                    var baljoo6=data['baljoo6'];
+                    var baljoo7=data['baljoo7'];                    
+                    //state(,1,2(sDate),3(sDate,eDate)),sDate,eDate,cause/DD(DD_C,DD_O),dsTime,deTime/SD(SD_C,SD_O),sdSTime,sdETime/SU(SU_C,SU_O),suSTime,suETime/HD(HD_C,HD_O),hdSTime,hdETime
+                    //no,shopid,Tmode,sDate,eDate,DD,DsTime,DeTime,SD,SDsTime,SDeTime,SU,SUsTime,SUeTime,HD,HDsTime,HDeTime,cause,baljoo1,baljoo2,baljoo3,baljoo4,baljoo5,baljoo6,baljoo7   
+                    //console.log(mid+"/"+strOC+"/"+Tmode+"/"+sDate+"/"+eDate+"/"+cause+"/"+DD+"/"+DsTime+"/"+DeTime+"/"+SD+"/"+SDsTime+"/"+SDeTime+"/"+SU+"/"+SUsTime+"/"+SUeTime+"/"+HD+"/"+HDsTime+"/"+HDeTime); 
+                    $("#state").val(Tmode).attr("selected", "selected"); 
+                    $("#sDate").val(sDate);
+                    $("#eDate").val(eDate);                                                    
+                    if(Tmode=='2'){                    
+                        $("#sDate").show();                    
+                        $("#eDate").hide();
+                    }else if(Tmode=='3'){
+                        $("#sDate").show();
+                        $("#eDate").show();
+                    }else{
+                        $("#sDate").hide();
+                        $("#eDate").hide();
+                    }
+                    $("#cause").val(cause);
+                    if(DD=='C'){
+                        $("#DD_C").prop("checked", true);   
+                        $("#DD_O").prop("checked", false);
+                        $("#dsTime").hide();
+                        $("#deTime").hide();  
+                    }else if(DD=='O'){
+                        $("#DD_C").prop("checked", false);   
+                        $("#DD_O").prop("checked", true);
+                        $("#dsTime").show();                        
+                        $("#deTime").show(); 
+                        $("select[name=dsTime] option[value="+DsTime+"]").prop("selected", true);
+                        $("select[name=deTime] option[value="+DeTime+"]").prop("selected", true);                                            
+                    }
+                    if(SD=='C'){
+                        $("#SD_C").prop("checked", true);   
+                        $("#SD_O").prop("checked", false);
+                        $("#sdSTime").hide();
+                        $("#sdETime").hide();  
+                    }else if(SD=='O'){
+                        $("#SD_C").prop("checked", false);   
+                        $("#SD_O").prop("checked", true);
+                        $("#sdSTime").show();                        
+                        $("#sdETime").show();                        
+                        $("select[name=sdSTime] option[value="+SDsTime+"]").prop("selected", true);
+                        $("select[name=sdETime] option[value="+SDeTime+"]").prop("selected", true);    
+                    }
+                    if(SU=='C'){
+                        $("#SU_C").prop("checked", true);   
+                        $("#SU_O").prop("checked", false);
+                        $("#suSTime").hide();
+                        $("#suETime").hide();  
+                    }else if(SU=='O'){
+                        $("#SU_C").prop("checked", false);   
+                        $("#SU_O").prop("checked", true);
+                        $("#suSTime").show();                        
+                        $("#suETime").show();                        
+                        $("select[name=suSTime] option[value="+SUsTime+"]").prop("selected", true);
+                        $("select[name=suETime] option[value="+SUeTime+"]").prop("selected", true); 
+                    }
+                    if(HD=='C'){
+                        $("#HD_C").prop("checked", true);   
+                        $("#HD_O").prop("checked", false);
+                        $("#hdSTime").hide();
+                        $("#hdETime").hide();  
+                    }else if(HD=='O'){
+                        $("#HD_C").prop("checked", false);   
+                        $("#HD_O").prop("checked", true);
+                        $("#hdSTime").show();                        
+                        $("#hdETime").show();                        
+                        $("select[name=hdSTime] option[value="+HDsTime+"]").prop("selected", true);
+                        $("select[name=hdETime] option[value="+HDeTime+"]").prop("selected", true); 
+                    }       
+                    //baljoo1,baljoo2,baljoo3,baljoo4,baljoo5,baljoo6,baljoo7
+                    if(baljoo1=='n'){
+                        $("#baljoo1").prop("checked", true);                    
+                    }
+                    if(baljoo2=='n'){
+                        $("#baljoo2").prop("checked", true);                    
+                    }
+                    if(baljoo3=='n'){
+                        $("#baljoo3").prop("checked", true);                    
+                    }
+                    if(baljoo4=='n'){
+                        $("#baljoo4").prop("checked", true);                    
+                    }
+                    if(baljoo5=='n'){
+                        $("#baljoo5").prop("checked", true);                    
+                    }
+                    if(baljoo6=='n'){
+                        $("#baljoo6").prop("checked", true);                    
+                    }
+                    if(baljoo7=='n'){
+                        $("#baljoo7").prop("checked", true);                    
+                    }                                                                          
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);                
+                }
+            });  
+        }
+        function update_MemberInfo(shopid){
+            var ownername=$("#ownername").val();
+            var address1=$("#address1").val();
+            var address2=$("#address2").val();
+            var phone=$("#phone").val(); 
+            var freephone=$("#freephone").val();
+            var handphone=$("#handphone").val();
+            var fax=$("#fax").val();
+            var D_baljoo=$("#D_baljoo").val();
+            //var F_baljoo=$("input:radio[name='F_baljoo']:checked").val();
+            var M_baljoo1=$("#M_baljoo1 option:selected").val();
+            var M_baljoo2=$("#M_baljoo2 option:selected").val();
+            var M_baljoo3=$("input:radio[name='M_baljoo3']:checked").val();
+            var M_baljoo4=$("input:radio[name='M_baljoo4']:checked").val();
+            var M_baljoo5=$("input:radio[name='M_baljoo5']:checked").val();
+            var M_baljoo6=$("input:radio[name='M_baljoo6']:checked").val();
+            var M_baljoo7=$("input:radio[name='M_baljoo7']:checked").val(); 
+            //state(,1,2(sDate),3(sDate,eDate)),sDate,eDate,cause/DD(DD_C,DD_O),dsTime,deTime/SD(SD_C,SD_O),sdSTime,sdETime/SU(SU_C,SU_O),suSTime,suETime/HD(HD_C,HD_O),hdSTime,hdETime
+            //no,shopid,Tmode,sDate,eDate,DD,DsTime,DeTime,SD,SDsTime,SDeTime,SU,SUsTime,SUeTime,HD,HDsTime,HDeTime,cause,baljoo1,baljoo2,baljoo3,baljoo4,baljoo5,baljoo6,baljoo7 
+            var state=$("#state option:selected").val();
+            var sDate=$("#sDate").val();
+            var eDate=$("#eDate").val();
+            var cause=$("#cause").val();
+            var DD=$("input:radio[name='DD']:checked").val();
+            var dsTime=$("#dsTime").val();
+            var deTime=$("#deTime").val();
+            var SD=$("input:radio[name='SD']:checked").val();
+            var sdSTime=$("#sdSTime").val();
+            var sdETime=$("#sdETime").val();
+            var SU=$("input:radio[name='SU']:checked").val();
+            var suSTime=$("#suSTime").val();
+            var suETime=$("#suETime").val();
+            var HD=$("input:radio[name='HD']:checked").val();
+            var hdSTime=$("#hdSTime").val();
+            var hdETime=$("#hdETime").val();
+            var baljoo1='';
+            var baljoo2='';
+            var baljoo3='';
+            var baljoo4='';
+            var baljoo5='';
+            var baljoo6='';
+            var baljoo7='';
+            if($('#baljoo1').is(':checked')==true){
+                baljoo1='n';
+            }
+            if($('#baljoo2').is(':checked')==true){
+                baljoo2='n';
+            }
+            if($('#baljoo3').is(':checked')==true){
+                baljoo3='n';
+            }
+            if($('#baljoo4').is(':checked')==true){
+                baljoo4='n';
+            }
+            if($('#baljoo5').is(':checked')==true){
+                baljoo5='n';
+            }
+            if($('#baljoo6').is(':checked')==true){
+                baljoo6='n';
+            }
+            if($('#baljoo7').is(':checked')==true){
+                baljoo7='n';
+            }            
+            //console.log(mid+"/"+state+"/"+sDate+"/"+eDate+"/"+cause+"/"+DD+"/"+dsTime+"/"+deTime+"/"+SD+"/"+sdSTime+"/"+sdETime+"/"+SU+"/"+suSTime+"/"+suETime+"/"+HD+"/"+hdSTime+"/"+hdETime);
+            ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////          
+            var params = {'shopid':shopid,'mode':'upd','ownername':ownername,'address1':address1,'address2':address2,'phone':phone,'freephone':freephone,'handphone':handphone,'fax':fax,'D_baljoo':D_baljoo,'M_baljoo1':M_baljoo1,'M_baljoo2':M_baljoo2,'M_baljoo3':M_baljoo3,'M_baljoo4':M_baljoo4,'M_baljoo5':M_baljoo5,'M_baljoo6':M_baljoo6,'M_baljoo7':M_baljoo7,'state':state,'sDate':sDate,'eDate':eDate,'cause':cause,'DD':DD,'dsTime':dsTime,'deTime':deTime,'SD':SD,'sdSTime':sdSTime,'sdETime':sdETime,'SU':SU,'suSTime':suSTime,'suETime':suETime,'HD':HD,'hdSTime':hdSTime,'hdETime':hdETime,'baljoo1':baljoo1,'baljoo2':baljoo2,'baljoo3':baljoo3,'baljoo4':baljoo4,'baljoo5':baljoo5,'baljoo6':baljoo6,'baljoo7':baljoo7};
+            //console.log(D_baljoo+'/'+M_baljoo1+'/'+M_baljoo2+'/'+M_baljoo3+'/'+M_baljoo4+'/'+M_baljoo5+'/'+M_baljoo6+'/'+M_baljoo7);                        
+            $.ajax({
+                    type: 'POST',
+                    url: "https://easymember.co.kr/app/shopInfo.php",
+                    data : params,
+                    contentType: "Content-Type: application/javascript",
+                    dataType: "jsonp",
+                    jsonp : "callback",        
+                    success: function (data) {
+                        if(data['result']=='1'){
+                            alert('정보가 수정 되었습니다.');
+                            location.href="member.html";
+                        }else{
+                            alert('정보수정에 실패하였습니다.');
+                            return;
+                        }                              
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                        //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+                    }
+            });                        
+        }
+    </script>    
+</body>
+</html>
+		<!-------------------------------------------------------------------------->
+
+
+  

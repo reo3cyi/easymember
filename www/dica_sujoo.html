@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">        
+			<!--<? include "topmenu.html"; ?>//-->
+			<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->            
+            <div class="container-fluid pt-4 px-4">
+              <div class="row g-4">
+			    <!-- 내용시작 -->
+				<div class="col-sm-12 col-xl-6">
+					<div style="float:left;"><h6 class="mb-4">디카관리</h6></div>
+					<div style="text-align:right;"><button type="button" class="btn btn-primary" onclick="location.href='sujoo.html';">목록으로</button></div>
+				</div>									
+				<div>				      
+					<div class="col-sm-12 col-xl-6">
+					  <div id="div_dica" class="bg-light rounded h-100">
+						<div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">주문코드 : <span id='order_code'></span></h6>                            
+                            <form id="postForm">
+                                <input type="hidden" name="mid" id="mid">
+                                <input type="hidden" name="idx" id="idx">
+                                <input type="hidden" name="fd_id" id="fd_id">
+                                <input type="hidden" name="photo_yn" id="photo_yn">
+                                <div class="mb-3">                                                                
+                                    <label for="file1" class="form-label">첨부파일 #1</label>
+                                    <div id="bedal_img1" style="display:none;padding-bottom:10px;"></div>                                    
+                                    <input type="file" name="file1" id="file1" accept="image/*">
+                                </div>
+                                <div class="mb-3">                                
+                                    <label for="file2" class="form-label">첨부파일 #2</label>
+                                    <div id="bedal_img2" style="display:none;padding-bottom:10px;"></div>
+                                    <input type="file" name="file2" id="file2" accept="image/*">
+                                </div>
+                                <div class="mb-3">                                
+                                    <label for="file3" class="form-label">첨부파일 #3</label>
+                                    <div id="bedal_img3" style="display:none;padding-bottom:10px;"></div>
+                                    <input type="file" name="file3" id="file3" accept="image/*">
+                                </div>
+                                <div class="mb-3">
+                                    <h6 class="mb-4">인수자</h6>
+                                    <dl class="row mb-0"><dd class="col-sm-8"><input type='text' class='form-control' name="signner" id='signner'></dd></dl>
+                                </div>
+                            </form>
+                        </div>                        
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">메시지 확인</h6>
+                            <dl class="row mb-0"><dd class="col-sm-8" style="color:blue">경조사 : <span id='ribbon1'></span><br>리본 : <span id='ribbon2'></span></dd></dl>
+                        </div>                        
+                      </div>
+                      <div>
+                        <button id='btnSend' class="btn btn-primary w-100 m-2" style="background-color:#264E96;color:white;font-weight:normal;border:none;">입력</button>
+                      </div>                                
+					</div>                    
+                    <div id="pcamera">
+                        <button class="btn btn-info w-100 m-2" id="photo_camera"><i class='fa fa-camera me-2'></i>카메라</button>                        
+                    </div>             
+				</div>	  					
+                <!--내용끝-->                
+              </div>
+            </div>
+			<!--<? include "bottom.html"; ?>//-->
+			<!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>        
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+    </div>   
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>    
+	<script type="text/javascript">        
+        var idx;        
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");                         
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+            var address = unescape(location.href);                
+            if(address.indexOf("idx", 0) != -1) {
+                idx = address.substring(address.indexOf("idx", 0) + 4);
+            } else {
+                idx = "0";
+            }
+            $("#idx").val(idx);
+            $("#order_code").text(idx);
+            setDica(mid,idx);            									            
+            $("#photo_camera").click(function() {
+                takePhoto();
+            });              
+            $("#btnSend").click(function() {
+                submitPost(idx);
+            });                  									
+        });
+        function takePhoto() {
+            navigator.camera.getPicture(onSuccess, onFail, {
+                quality: 70,
+                destinationType: Camera.DestinationType.FILE_URI,
+                sourceType: Camera.PictureSourceType.CAMERA,
+                encodingType: Camera.EncodingType.JPEG,
+                saveToPhotoAlbum: true 
+            });
+            function onSuccess(imageURI) {
+                alert("사진이 저장되었습니다.");
+                //alert("사진이 갤러리에 저장되었습니다. 파일 선택창에서 선택하세요.");
+                // 미리보기용
+                //document.getElementById("preview").src = imageURI;
+            }
+
+            function onFail(message) {
+                alert("사진 촬영 실패: " + message);
+            }
+        }         
+        function submitPost(idx) {                                    
+            var form = document.getElementById("postForm");
+            var formData = new FormData(form);
+            var serverUrl = "https://easymember.co.kr/app/dica_upload.php";
+            fetch(serverUrl, {
+                method: "POST",
+                body: formData,
+            })
+            .then((response) => response.text())
+            .then((result) => {
+                //document.getElementById("result").innerHTML = result;
+                alert('입력 되었습니다.');
+                location.href="dica_sujoo.html?idx="+idx;
+            })
+            .catch((error) => {
+                console.error("에러 발생:", error);
+                //document.getElementById("result").innerText = "업로드 실패!";
+                alert('입력에 실패하였습니다.');
+                location.href="dica_sujoo.html?idx="+idx;
+            });
+        }    
+        function setDica(mid,idx){           
+            var params = {'mid':mid,'idx':idx};  
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/dica_info.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) { 
+                    var fileURL1;
+                    var fileURL2;
+                    var fileURL3
+                    var fd_id=data['bedal_year']+('0' + data['bedal_mon']).slice(-2);   
+                    $("#mid").val(mid);              
+                    $("#fd_id").val(fd_id);  
+                    //console.log(mid);
+                    $("#photo_yn").val(data['photo_yn']);                        
+                    if(data['bedal_img']!=''){
+                        $("#bedal_img1").show();
+                        fileURL1="https://easymember.co.kr/manage_order/dica/"+fd_id+"/"+data['bedal_img'];                        
+                        $("#bedal_img1").html("<img src='"+fileURL1+"' width='100%'><br>");
+                    }                 
+                    if(data['bedal_img2']!=''){
+                        $("#bedal_img2").show();
+                        fileURL2="https://easymember.co.kr/manage_order/dica/"+fd_id+"/"+data['bedal_img2'];
+                        $("#bedal_img2").html("<img src='"+fileURL2+"' width='100%'><br>");
+                    }
+                    if(data['bedal_img3']!=''){
+                        $("#bedal_img3").show();
+                        fileURL3="https://easymember.co.kr/manage_order/dica/"+fd_id+"/"+data['bedal_img3'];
+                        $("#bedal_img3").html("<img src='"+fileURL3+"' width='100%'><br>");
+                    }
+                    $("#signner").val(data['signner']);
+                    $("#ribbon1").text(data['ribbon1']);                    
+                    $("#ribbon2").text(data['ribbon2']);                    
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+                }               
+            });
+        }        	
+	</script>    
+</body>
+</html>
+		<!-------------------------------------------------------------------------->
+
+
+  

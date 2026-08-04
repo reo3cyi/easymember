@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        
+			<!--<? include "topmenu.html"; ?>//-->
+            <!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->
+
+            <!-- 내용시작 -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    
+                    <!--공지사항-->
+					<div class="col-sm-12 col-xl-6">
+					    
+                        <div class="bg-light text-center rounded p-4">
+						    
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0" id="bbsTitle"></h6>
+                            </div>
+                            <div id="notice">                                
+                            </div>
+                        </div>
+                        <button id="btnMore" class="ui-bar-i" style="width:100%;">더보기</button>
+                        <!--<button id="btnFirst" style="width:100%;">첫페이지</button>//-->
+						<div class="d-flex mb-3" style="padding-top:30px;">
+                                <input class="form-control bg-transparent" type="text" placeholder="게시물검색" id="txtSearch">
+                                <button type="button" class="btn btn-primary ms-2" id="btnSearch">Search</button>                                
+                        </div>
+                        <div id="div_write" class="m-n2" style="padding-top:20px;display:none;">
+                            <button class="btn btn-outline-primary w-100" type="button" id="btnWrite">글쓰기</button>                               
+                        </div>
+                    </div>
+					<!--공지사항-->
+					<!--하단컬럼-->
+                </div>
+            </div>    <!--내용끝-->
+            
+			<!--<? include "bottom.html"; ?>//-->
+            <!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+     <input type="hidden" name="page" id="page">
+    </div>       
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");    
+            var b_type;
+            var btype; 
+            var page;  
+            var search_word;                              
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }
+            var address = unescape(location.href);    
+            if(address.indexOf("btype", 0) != -1) {        
+                btype = (address.substring(address.indexOf("btype", 0) + 6)).substring(0,2);      
+            } else {
+                btype = "";
+            }
+            if(btype=='01'){
+                b_type='notice';
+                $('#bbsTitle').text('공지사항');
+            }else if(btype=='02'){
+                b_type='free';
+                $('#bbsTitle').text('자유게시판');
+            }            
+            page=$('#page').val();    
+            if(page==''){
+                page=1;  
+            } 
+            setList(btype,b_type,page,search_word);    
+            $('#btnMore').click(function(){
+                page=page+1;           
+                $('#page').val(page);
+                setList(btype,b_type,page,search_word); 
+            }); 
+            $('#btnSearch').click(function(){                
+                search_word = $('#txtSearch').val();
+                $('#notice').empty();                
+                $('#txtSearch').val('');
+                page=1;                                                                               
+                setList(btype,b_type,page,search_word); 
+            });    
+            $('#btnFirst').click(function(){                
+                page=1;             
+                setList(btype,b_type,page,search_word); 
+            }); 
+            if(btype=='02'){  
+                $("#div_write").show();
+                $('#btnWrite').click(function(){
+                    location.href="board_write.html?btype="+btype;
+                });    
+            }
+        });
+        function setList(btype,b_type,page,search_word) {     
+            var params = {'b_type':b_type,'page':page,'search_word':search_word};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/board_list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {                    
+                    $.each(data, function(index, entry){
+                        $('#notice').append("<div class='d-flex align-items-center border-bottom py-2'><div class='w-100'><div class='d-flex w-100 align-items-center justify-content-between'><a href='board_view.html?btype="+btype+"&idx="+entry["u_no"]+"'><span style='color:black;font-size:0.95em;'>"+entry["u_title"]+"</span></a>"+entry["u_date"]+"</div></div></div>");                                                        
+                    });                    
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }           
+    </script>    
+</body>
+</html>
+		<!-------------------------------------------------------------------------->  
+
+
+  

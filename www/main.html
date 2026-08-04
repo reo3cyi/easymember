@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>이지플라워-이지멤버</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: gap: 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: blob:; media-src *; font-src *; frame-src *;">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">       
+		<!--<? include "topmenu.html"; ?>//-->
+		<!-------------------------------------------------------------------------->		
+        <!-- 왼쪽메뉴-->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary">ADMIN</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">                    
+                    <div>
+                        <a href="index.html"><img src="img/easymember.gif" border="0"></a>                        
+                    </div>
+                </div>
+                <div class="navbar-nav w-100" style="padding-bottom:20px;">
+                    <a href="order.html" class="nav-item nav-link"><i class="fa fa-laptop me-2"></i>주문서작성</a>
+                    <a href="sujoo.html" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>수주현황</a>
+                    <a href="baljoo.html" class="nav-item nav-link"><i class="fa fa-table me-2"></i>발주현황</a>
+                </div>
+				<div class="navbar-nav w-100" style="text-align:right;"><a href="#" class="sidebar-toggler flex-shrink-0"><span style="padding:5px 12px 5px 12px; background:#000; color:#fff; ">X</a>
+            </nav>
+        </div>
+        <!-- 왼쪽메뉴-->        
+        <div class="content">
+            <!-- 모바일상단상단 오른쪽 시작-->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+			    <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars" style="font-size:18pt;"></i>
+                </a>
+                <!-- <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                   <h2 class="text-primary mb-0">이지플라워</h2>
+                </a> -->               
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+				<!--상단 오른쪽 시작-->                
+                <div class="navbar-nav align-items-center ms-auto" id="info_nav" style="visibility:hidden;">                   
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-alt"></i><span style="padding-left:10px;" id="info_shopname">이지플라워</span>
+                            <span class="d-none d-lg-inline-flex">&nbsp;</span>
+                        </a>                        
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="member.html" class="dropdown-item">회원정보</a>
+                            <a href="logout.html" class="dropdown-item">로그아웃</a>
+                        </div>                        
+                    </div>
+                </div>
+				<!--모바일상단상단 오른쪽 끝-->
+            </nav>
+		<!-------------------------------------------------------------------------->
+            <!-- 내용시작 -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">회원정산내역</h6>                                
+                            </div>
+                            <!--<canvas id="worldwide-sales"></canvas>//-->
+                            <div id="div_jungsan" style="width:100%;">                              
+                                <div style="float:left;width:50%;" >
+                                    <div style="float:left;">
+                                      <select class="form-select" name="search_year" id="search_year">                                        
+                                      </select>
+                                    </div>
+                                    <div>년</div>                               
+                                </div>
+                                <div>
+                                    <div style="float:left;">
+                                        <select class="form-select" name="search_month" id="search_month">                                            
+                                        </select>
+                                    </div>
+                                    <div>월</div>
+                                </div>                                                           
+                            </div>                                                        
+                        </div>                        
+                        <div style="padding-top:10px;">
+                          <label id='title_jungSan' for="tblJungSan" style="width:100%;text-align:center;"><h6 class="mb-0" id="txtJungsan"></h6></label>  
+                          <table id="tblJungSan" style="width:100%;">
+                            <tr>
+                              <td style="width:15%;border:2px solid #7dc0ff;text-align:center;">보낸발주</td>
+                              <td style="border:2px solid #7dc0ff;">
+                                <table style="width:100%;">
+                                 <tr>
+                                   <td style="border-right:1px dotted #7dc0ff;width:55%;"><span id='bmoney_p'></span>(<span id="bcnt"></span>건)</td>
+                                   <td>옵션: <span id='bmoney_o'></span></td>
+                                 </tr>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="width:15%;border:2px solid #7dc0ff;text-align:center;">받은수주</td>
+                              <td style="border:1px solid #7dc0ff;">
+                                <table style="width:100%;">
+                                 <tr>
+                                   <td style="border-right:1px dotted #7dc0ff;width:55%;"><span id='smoney_p'></span>(<span id="scnt"></span>건)</td>
+                                   <td>옵션: <span id='smoney_o'></span></td>
+                                 </tr>
+                                </table>
+                              </td>  
+                            </tr>
+                            <tr>
+                              <td style="width:30%;border:2px solid #7dc0ff;text-align:center;">수주정산액</td>
+                              <td style="border:2px solid #7dc0ff;"><span id='admin_sujooT2'></span></td>                                    
+                            </tr>
+                            <tr>
+                              <td style="width:30%;border:2px solid #7dc0ff;text-align:center;">디카누락과금</td> 
+                              <td style="border:2px solid #7dc0ff;">
+                                <table style="width:100%;">
+                                 <tr>
+                                   <td style="border-right:1px dotted #7dc0ff;width:50%;">받을과금: <span id='take_Dcount'></span></td>
+                                   <td>보낼과금: <span id='give_Dcount'></span></td>
+                                 </tr>
+                                </table>
+                              </td> 
+                            </tr>
+                            <tr>
+                              <td style="width:30%;border:2px solid #7dc0ff;text-align:center;">적립금</td> 
+                              <td style="border:2px solid #7dc0ff;">
+                                <table style="width:100%;">
+                                 <tr>
+                                   <td style="border-right:1px dotted #7dc0ff;width:50%;">적립: <span id='reserve_plus'></span></td>
+                                   <td>차감: <span id='reserve_minus'></span></td>
+                                 </tr>
+                                </table>
+                              </td> 
+                            </tr>
+                            <tr>
+                              <td style="width:30%;border:2px solid #7dc0ff;text-align:center;">추가정산액</td> 
+                              <td style="border:2px solid #7dc0ff;"><span id='add_jungsan'></span></td>                                    
+                            </tr>
+                            <tr>
+                              <td style="width:30%;border:2px solid #7dc0ff;text-align:center;">차액정산</td> 
+                              <td style="border:2px solid #7dc0ff;"><span id='cha_money'></span></td>                                    
+                            </tr>                            
+                          </table>                                           
+                        </div>
+                    </div>
+                    <!--공지사항-->
+					<div class="col-sm-12 col-xl-6">
+					    <div class="d-flex mb-2" style="padding-bottom:15px;">
+                                <input class="form-control bg-transparent" type="text" id="txtSearch" placeholder="게시물검색">
+                                <button type="button" id="btnSearch" class="btn btn-primary ms-2">Find</button>
+                        </div>
+                        <div class="bg-light text-center rounded p-4">						    
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">공지사항</h6>
+                                <a href="board.html?btype=01">더 많이 보기</a>
+                            </div>
+                            <div id="main_notice">                                                          
+                            </div>
+                        </div>
+                    </div>
+					<!--공지사항-->
+                   <!--하단컬럼-->
+					<div class="col-sm-12 col-xl-6">
+                        <div class="bg-light text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4" >
+                                <h6 class="mb-0">자유게시판</h6>
+                                <a href="board.html?btype=02">더 많이 보기</a>
+                            </div>
+							<!--자유게시판--> 
+                            <div id="main_free">                                                 
+                            </div>                                                       
+							<!--자유게시판-->
+                        </div>
+                    </div>
+					<!--하단컬럼-->
+                </div>
+            </div>    
+            <!--내용끝-->
+			<!--<? include "bottom.html"; ?>//-->
+            <!-------------------------------------------------------------------------->
+		          <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">easyflower</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                           이지플라워 거래처관리프로그램
+                        </div>					
+						<div class="accordion" id="accordionExample" style="padding-top:20px;">
+                               <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                            aria-expanded="false" aria-controls="collapseTwo">
+                                           이지플랫폼(주) 회사정보
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse"
+                                        aria-labelledby="headingThree" data-bs-parent="#accordionExample">                                        
+											<div class="accordion-body">
+												<div class="bg-light rounded h-100 p-4">
+												<dl class="row mb-0">
+													<hr>
+													<dd class="col-sm-8">
+													    <dl class="row">
+															<dt class="col-sm-4">상호</dt>
+															<dd class="col-sm-8"><i class="fa fa-home me-2"></i>이지플랫폼(주)</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">대표자</dt>
+															<dd class="col-sm-8">최영인</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">사업자번호</dt>
+															<dd class="col-sm-8">	850-86-03162</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">계좌번호</dt>
+															<dd class="col-sm-8">(농협) 351-1302-9909-63</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">연락처</dt>
+															<dd class="col-sm-8">070-8787-1000</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">팩스</dt>
+															<dd class="col-sm-8">070-8787-1001</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">이메일</dt>
+															<dd class="col-sm-8">easyplatform@naver.com</dd>
+														</dl>
+														<dl class="row">
+															<dt class="col-sm-4">주소</dt>
+															<dd class="col-sm-8">대전광역시 중구 계백로 1719 10층 1012호</dd>
+														</dl>
+													</dd>
+												</dl>
+											</div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+    </div>   
+    <!--<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>//-->
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <!--<script src="js/jquery.min.js"></script>//-->
+    <script src="cordova.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function(){
+            var mid=localStorage.getItem("mid");
+            var mname=localStorage.getItem("mname");
+            var mgrade=localStorage.getItem("mgrade");            
+            if(mid){               
+               $('#info_nav').css('visibility','');
+               $('#info_shopname').text(mname);
+            }else{
+                location.href='index.html';
+            }    
+            var search_year;   
+            var search_month;     
+            var today = new Date();
+            var curYear=today.getFullYear();            
+            var curMonth = ('0' + (today.getMonth() + 1)).slice(-2);            
+            var curDay = ('0' + today.getDate()).slice(-2);            
+            for(var y=parseInt(curYear)-10;y <= parseInt(curYear);y++){
+                 if(y==parseInt(curYear)){                 
+                    $('#search_year').append("<option selected>"+y+"</option>");
+                 }else{
+                    $('#search_year').append("<option>"+y+"</option>");
+                 }
+            }
+            for(var m=1;m<=12;m++){
+                var mm=('0'+m.toString()).slice(-2);                
+                if(mm==curMonth){
+                    $('#search_month').append("<option selected>"+mm+"</option>");                                    
+                }else{
+                    $('#search_month').append("<option>"+mm+"</option>");
+                }                       
+            }
+            search_year=$("#search_year option:selected").val();
+            search_month=$("#search_month option:selected").val();
+            $('#txtJungsan').text(search_year+'년 '+search_month+'월 정산');
+            setJungsan(mid,mgrade,search_year,search_month);
+            setMainList(6);
+            $('#search_year').change(function(){ 
+                search_year=$("#search_year option:selected").val();
+                search_month=$("#search_month option:selected").val();           
+                setJungsan(mid,mgrade,search_year,search_month);               
+            });
+            $('#search_month').change(function(){  
+                search_year=$("#search_year option:selected").val();
+                search_month=$("#search_month option:selected").val();              
+                setJungsan(mid,mgrade,search_year,search_month);                
+            });
+            $('#btnSearch').click(function(){                
+                var txtSearch = $('#txtSearch').val();
+                setSearchList(6,txtSearch); 
+            });        
+        });
+        function setJungsan(mid,mgrade,search_year,search_month){            
+            $('#txtJungsan').text(search_year+'년 '+search_month+'월 정산');            
+            var params = {'m_id':mid,'m_grade':mgrade,'search_year':search_year,'search_month':search_month};              
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/jungsan_list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",            
+                success: function (data) { 
+                    var bcnt=data["bcnt"];          
+                    var bmoney_p=data["bmoney_p"];             //보낸발주(상품)
+                    var bmoney_o=data["bmoney_o"];             //보낸발주(옵션)
+                    var scnt=data["scnt"];
+                    var smoney_p=data["smoney_p"];             //받은수주(상품)
+                    var smoney_o=data["smoney_o"];             //받은수주(옵션)                  
+                    var admin_sujooT2=data["admin_sujooT2"];   //수주정산액
+                    var reserve_plus=data["reserve_plus"];     //적립금(적립)
+                    var reserve_minus=data["reserve_minus"];   //적립금(차감)
+                    var take_Dcount=data["take_Dcount"];       //디카누락과금(받을과금)
+                    var give_Dcount=data["give_Dcount"];       //디카누락과금(보낼과금)
+                    var add_jungsan=data["add_jungsan"];       //추가정산
+                    var cha_money=data["cha_money"];           //차액정산
+                    $('#bcnt').text(bcnt);
+                    $('#bmoney_p').text(bmoney_p);
+                    $('#bmoney_o').text(bmoney_o);
+                    $('#scnt').text(scnt);
+                    $('#smoney_p').text(smoney_p);
+                    $('#smoney_o').text(smoney_o);
+                    $('#admin_sujooT2').text(admin_sujooT2);
+                    $('#reserve_plus').text(reserve_plus);
+                    $('#reserve_minus').text(reserve_minus);
+                    $('#take_Dcount').text(take_Dcount);
+                    $('#give_Dcount').text(give_Dcount);
+                    $('#add_jungsan').text(add_jungsan);
+                    $('#cha_money').text(cha_money);
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');                
+                    //alert("Error: " + xhr.status + "\n" + "Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);                                   
+                }
+            });                      
+        }
+        function setMainList(bcnt){     
+            var params = {'bcnt':bcnt};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/main_list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {          
+                    //console.log("success:"+data);             
+                    //var time = new Date().toLocaleTimeString();
+                    var str="";        
+                    $.each(data, function(index, entry){ 
+                        if(entry["btype"]=='notice'){                                                                     
+                            $('#main_notice').append("<div class='d-flex align-items-center border-bottom py-2'><div class='w-100'><div class='d-flex w-100 align-items-center justify-content-between'><a href='board_view.html?btype=01&idx="+entry["u_no"]+"'><span style='color:black;font-size:0.91em;'>"+entry["u_title"]+"</span></a>"+entry["u_date"]+"</span></div></div></div>");                                       
+                        }else if(entry["btype"]=='free'){
+                            $('#main_free').append("<div class='d-flex align-items-center border-bottom py-2'><div class='w-100'><div class='d-flex w-100 align-items-center justify-content-between'><a href='board_view.html?btype=02&idx="+entry["u_no"]+"'><span style='color:black;font-size:0.91em;'>"+entry["u_title"]+"</span></a>"+entry["u_date"]+"</div></div></div>");
+                        }
+                    });
+                    //$('#main_notice').remove();//remove btn
+                    //$(str).appendTo("#main_notice");
+                    //$("#main_notice").html(str);
+                    //$("#main_notice > tbody:first ").append(str);     
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + /"Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }
+        function setSearchList(bcnt,keyWord){     
+            var params = {'bcnt':bcnt,'keyWord':keyWord};    
+            $.ajax({
+                type: 'POST',
+                url: "https://easymember.co.kr/app/main_search_list.php",
+                data : params,
+                contentType: "Content-Type: application/javascript",
+                dataType: "jsonp",
+                jsonp : "callback",        
+                success: function (data) {          
+                    //console.log("success:"+data);             
+                    //var time = new Date().toLocaleTimeString();
+                    var str="";        
+                    $('#main_notice').empty();
+                    $('#main_free').empty();
+                    $('#txtSearch').val('');
+                    $.each(data, function(index, entry){ 
+                        if(entry["btype"]=='notice'){                                                                                               
+                            $('#main_notice').append("<div class='d-flex align-items-center border-bottom py-2'><i class='fa fa-circle'></i><div class='w-100 ms-3'><div class='d-flex w-100 align-items-center justify-content-between'><a href='board_view.html?btype=01&idx="+entry["u_no"]+"'><span style='color:black;'>"+entry["u_title"]+"</span></a>"+entry["u_date"]+"</div></div></div>");                                       
+                        }else if(entry["btype"]=='free'){                           
+                            $('#main_free').append("<div class='d-flex align-items-center border-bottom py-2'><i class='fa fa-circle'></i><div class='w-100 ms-3'><div class='d-flex w-100 align-items-center justify-content-between'><a href='board_view.html?btype=02&idx="+entry["u_no"]+"'><span style='color:black;'>"+entry["u_title"]+"</span></a>"+entry["u_date"]+"</div></div></div>");
+                        }
+                    });
+                    //$('#main_notice').remove();//remove btn
+                    //$(str).appendTo("#main_notice");
+                    //$("#main_notice").html(str);
+                    //$("#main_notice > tbody:first ").append(str);     
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('서버와의 통신이 원활하지 않습니다.\n네트워크 상태를 확인하여 주십시요.');     
+                    //alert("Error: " + xhr.status + "\n" + /"Message: " + xhr.statusText + "\n" + "Response: " + xhr.responseText + "\n" + thrownError);
+                }
+            });
+        }       
+    </script>    
+</body>
+</html>
+<!--------------------------------------------------------------------------> 
+<!--   
+<div class="d-flex align-items-center border-bottom py-2">
+    <i class="fa fa-circle"></i>
+    <div class="w-100 ms-3">
+        <div class="d-flex w-100 align-items-center justify-content-between">
+            <span>[필독]2023.06_이지플라워..</span>
+            25.03.27
+        </div>
+    </div>
+</div>
+
+
+<div class="d-flex align-items-center border-bottom py-2">
+    <i class="fa fa-circle"></i>
+    <div class="w-100 ms-3">
+        <div class="d-flex w-100 align-items-center justify-content-between">
+            <span>파주 영플라워 대표 결혼</span>
+            25.03.27
+        </div>
+    </div>
+</div>
+//-->
